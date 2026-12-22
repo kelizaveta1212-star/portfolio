@@ -921,12 +921,10 @@ async function watch(b){
 const hush=()=>$$('video').forEach(v=>v.pause());
 
 /* one case */
-const seen=new Set();
 function openCase(id){
   const k=CASES.findIndex(c=>c.id===id),c=CASES[k];if(!c)return false;
-  if(k<MAIN)seen.add(id);
   /* a main case leads to the main case that is not opened yet; when all of them are, the path goes on to the skills */
-  const nx=k<MAIN?[1,2].map(i=>CASES[(k+i)%MAIN]).find(x=>!seen.has(x.id)):CASES[k+1],last=!nx,n=DOCS[c.deck],main=c.deckT||'Листать '+slides(n),role=c.facts.find(f=>f[0]==='Моя роль'),extra=(c.links||[]).map(l=>`<a class="b soft" href="${l[1]}"${/^https?:/.test(l[1])?' data-net hidden':''} target="_blank" rel="noopener">${l[0]}</a>`).join('')+(c.cond?`<button class="b soft" data-doc="${c.cond}" data-title="Условия кейса">Условия</button>`:'');
+  const nx=k===MAIN-1?null:CASES[k+1],last=!nx,n=DOCS[c.deck],main=c.deckT||'Листать '+slides(n),role=c.facts.find(f=>f[0]==='Моя роль'),extra=(c.links||[]).map(l=>`<a class="b soft" href="${l[1]}"${/^https?:/.test(l[1])?' data-net hidden':''} target="_blank" rel="noopener">${l[0]}</a>`).join('')+(c.cond?`<button class="b soft" data-doc="${c.cond}" data-title="Условия кейса">Условия</button>`:'');
   $('#caseOpen').innerHTML=`<p class="cp-n"><button class="back" data-back>← Все кейсы</button>${k<MAIN?`Кейс ${k+1} из ${MAIN}`:''}</p>
   ${k<MAIN?poster(c):`<p class="lab"><b class="${c.win?'':'calm'}">${esc(c.badge)}</b>${esc(c.bank)}</p>`}<h1>${esc(c.title)}</h1><p class="lead">${esc(c.sum)}</p>
   <div class="cp-g${k<MAIN?'':' dk'}"><div class="cp-l">
@@ -938,7 +936,7 @@ function openCase(id){
     <div class="card acts"><button class="b red" data-doc="${c.deck}" data-title="${esc(c.title)}">${main}${AR}</button>${extra?`<div class="ex">${extra}</div>`:''}</div>
     <dl class="card facts">${c.facts.filter(f=>f!==role).map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
   </div></div>
-  ${last&&k<MAIN?'<p class="fin">Это были три главных кейса. Дальше навыки, которые помогли их решить.</p>':''}
+  ${last&&k<MAIN?'<p class="fin">Это последний из трёх главных кейсов. Дальше навыки, которые помогли их решить.</p>':''}
   ${last?`<button class="nx" data-to="skills"><span><small>Дальше, шаг 3 из 5</small><b>Навыки</b><em>Продукт, аналитика, команда и ИИ</em></span><i>${AR}</i></button>`:`<button class="nx" data-case="${nx.id}"><span><small>Следующий кейс${k<MAIN?`, ${CASES.indexOf(nx)+1} из ${MAIN}`:''}</small><b>${esc(nx.name)}</b><em>${esc(nx.line)}</em></span><i>${AR}</i></button>`}
   <button class="b soft all" data-to="cases">${last&&k<MAIN?'Посмотреть другие кейсы':'Все кейсы'}</button>`;
   $('#caseList').hidden=true;$('#caseOpen').hidden=false;soon();alive();return true;
