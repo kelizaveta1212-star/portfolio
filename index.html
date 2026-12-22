@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Портфолио Елизаветы Костюхиной</title>
+<meta name="description" content="Продуктовый аналитик и тимлид. Решения кейсов для Альфа-Банка, Сбера и Т-Банка, навыки и дипломы.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F5F3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Елизавета Костюхина — продуктовый аналитик и тимлид">
+<meta property="og:description" content="Кейсы для Альфа-Банка, Сбера и Т-Банка: суть, цифры, презентации и прототипы.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/ava.jpg">
+<link rel="preload" href="fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* The visitor walks five steps: about, cases, skills, diplomas, contacts. The menu shows them as numbers, a seen step gets a tick. Red is always the next step, black opens an item, grey is optional.
+   Everything lives next to this file (fonts, pictures, decks), so the folder can be hosted anywhere. */
+@font-face{font-family:"Golos Text";src:url(fonts/golos-latin-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-cyrillic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#F4F4F2;--card:#FFFFFF;--ink:#111113;--mute:#5C5D64;--soft:#ECECE9;--line:#E2E2DE;--dark:#2A2A2E;
+  --red:#D8291A;--red-d:#B81F12;--tab:66px;--side:18px;--r:28px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Golos Text","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+em,i{font-style:normal}
+h1,h2,h3,.h,.nm{text-wrap:balance}
+p,.p,.ds,.li span,.nums span{text-wrap:pretty}
+[hidden]{display:none!important}
+.nb{white-space:nowrap}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:12px}
+.ar{width:22px;height:22px;flex:none}
+
+h1{font-weight:800;font-size:clamp(42px,11.6vw,76px);line-height:1;letter-spacing:-.04em}
+h2{font-weight:800;font-size:clamp(31px,8.3vw,48px);line-height:1.05;letter-spacing:-.035em}
+h3{font-weight:700;font-size:21px;line-height:1.22;letter-spacing:-.018em}
+.lead{font-size:19px;line-height:1.42;color:var(--mute);max-width:34em}
+.page h1+.lead{margin-top:14px}
+main{max-width:1200px;margin:0 auto;padding:8px max(var(--side),env(safe-area-inset-right,0px)) calc(var(--tab) + 40px + env(safe-area-inset-bottom,0px)) max(var(--side),env(safe-area-inset-left,0px))}
+.page{padding-top:12px}
+.page .lead+.cases{margin-top:22px}
+
+/* buttons */
+.b{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 24px;border-radius:18px;font-weight:700;font-size:18px;line-height:1.2;text-align:center;transition:background .2s,transform .15s}
+.b:active,.nx:active{transform:scale(.985)}
+.b.red{background:var(--red);color:#fff}
+.b.ink{background:var(--ink);color:#fff}
+.b.soft{background:#E6E6E2}
+.b.white{background:#fff;color:var(--ink)}
+.b.dark{background:var(--dark);color:#fff}
+.b.glass{background:rgba(255,255,255,.16);color:#fff}
+.btns{display:grid;gap:10px}
+.all{margin-top:12px;width:100%}
+
+/* header and phone tab bar. On a phone the header scrolls away; a soft fade stays behind the clock and the app's own buttons and has no height in an ordinary browser */
+.top{padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;z-index:15;height:calc(env(safe-area-inset-top,0px)*1.15);background:linear-gradient(var(--bg) 72%,rgba(244,244,242,0));pointer-events:none}
+.top>div{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--side)}
+.me{display:flex;align-items:center;gap:10px}
+.me img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.me b{font-size:17px;letter-spacing:-.015em;white-space:nowrap}
+.b.wr{min-height:44px;padding:8px 16px;font-size:16px;border-radius:14px}
+.nav{display:none}
+.tab{position:fixed;inset:auto 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:58px repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab button{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;height:var(--tab);font-size:12px;font-weight:600;line-height:16px;color:var(--mute)}
+.tab>[data-to=home]>svg{width:26px;height:28px}
+.tab .on{color:var(--red)}
+/* steps in the menu: a number in a ring, red when open, a tick when seen, a line between them */
+[data-n]>i{display:grid;place-items:center}
+[data-n]>i svg{width:58%;height:58%}
+.tab [data-n]>i,.nav [data-n]>i{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 2px #C6C6C0;font-size:14.5px;font-weight:700;line-height:1;transition:background .2s,color .2s}
+.tab .ok,.nav .ok{color:var(--ink)}
+.tab .ok>i,.nav .ok>i{background:var(--ink);box-shadow:none;color:#fff}
+.tab .on>i,.nav .on>i{background:var(--red);box-shadow:none;color:#fff}
+.tab [data-n]:not([data-n="1"])::before,.tab [data-n]:not([data-n="1"])::after{content:"";position:absolute;top:22px;right:calc(50% + 17px);width:calc(100% - 34px);height:2px;border-radius:1px;background:#D6D6D1}
+.tab [data-n]:not([data-n="1"])::after,.nav [data-n]:not([data-n="1"])::after{background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.tab .ln::after,.nav .ln::after{transform:none!important}
+.eb{font-size:17px;font-weight:700;line-height:1.3;color:var(--red);margin-bottom:8px}
+.ah .eb{margin:0 0 6px;color:#fff;font-size:17px;font-weight:600}
+.go>.ok>i{background:var(--ink)}
+@media (max-width:979.98px){[data-page=home] .top{display:none}[data-page=home] main{padding-top:calc(14px + env(safe-area-inset-top,0px))}}
+
+/* the path: where I am, what is next */
+.go{margin-top:58px}
+.go>h2{display:flex;align-items:center;gap:13px}
+.go>h2 i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-size:24px;letter-spacing:0}
+.go>.lead{margin-top:12px}
+.go>h2+*:not(.lead),.go>.lead+*{margin-top:20px}
+.nx{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;margin-top:44px;padding:26px 22px;border-radius:var(--r);background:var(--red);color:#fff;transition:background .2s,transform .15s}
+.nx small{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.nx b{display:block;margin-top:5px;font-weight:800;font-size:31px;line-height:1.06;letter-spacing:-.035em}
+.nx em{display:block;margin-top:6px;font-size:17px;line-height:1.35}
+.nx>i{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--red)}
+.nx .ar{width:28px;height:28px}
+@media (max-width:639.98px){.nx{gap:16px}.nx>i{width:52px;height:52px}.nx[data-case] b{font-size:clamp(20px,6.4vw,28px)}}
+
+/* first screen */
+.hero .b.red{padding-inline:12px;font-size:clamp(16px,4.6vw,18px);gap:8px;white-space:nowrap}
+.hero{position:relative;border-radius:32px;overflow:hidden;background:var(--ink);color:#fff}
+.hero-p{position:relative;height:min(90vw,352px);height:clamp(230px,37svh,min(90vw,352px))}
+.hero-p img{width:100%;height:100%;object-fit:cover;object-position:50% 2%}
+.hero-p::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(17,17,19,0) 50%,var(--ink) 99%)}
+.hero-t{position:relative;margin-top:-46px;padding:0 20px 20px;display:grid;gap:15px}
+.hero-t p{font-size:18px;line-height:1.4;color:#ECECEF}
+.star{display:grid;gap:10px;font-weight:700;font-size:17px;line-height:1.3}
+.star li,.li li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start}
+.star svg{width:22px;height:22px;color:#FF5A4C}
+.hero .btns{margin-top:4px}
+
+/* cards and lists */
+.card{background:var(--card);border-radius:var(--r);padding:26px 22px}
+.card.red{background:var(--red);color:#fff}
+.card.ink{background:var(--ink);color:#fff}
+.card h3+.li{margin-top:18px}
+.li{display:grid;gap:13px;font-size:18px;line-height:1.4}
+.li svg{width:20px;height:20px;margin-top:3px;color:var(--red)}
+.red .li svg,.ink .li svg{color:#fff}
+.two,.cases{display:grid;gap:12px}
+.lab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:16px;font-weight:600;color:var(--mute)}
+.lab b{padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:15px}
+.lab b.calm{background:var(--soft);color:var(--ink)}
+
+/* main case: a clean picture with the company and the result, then a name and one sentence */
+.cs{display:flex;flex-direction:column;width:100%;background:var(--card);border-radius:var(--r);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.pz{position:relative;display:block;height:228px;padding:22px;overflow:hidden;color:#fff}
+.pz small{position:relative;z-index:1;display:block;font-size:18px;font-weight:600;line-height:1.3}
+.pz strong{position:relative;z-index:1;display:block;max-width:6.2em;margin-top:4px;font-weight:800;font-size:34px;line-height:1.02;letter-spacing:-.04em}
+.pz img{position:absolute;right:0;bottom:0;width:auto;max-width:none;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-origin:100% 100%}
+.pz.alfa{background:#712BFF}.pz.alfa img{height:142px;right:-6px}
+.pz.sber{background:#209F36}.pz.sber img{height:192px;right:6px}
+.pz.b2b{background:#EF3123}.pz.b2b img{height:196px;bottom:-44px}
+.cs-t{display:flex;flex-direction:column;flex:1;padding:22px 22px 22px;width:100%}
+.cs .nm{font-weight:800;font-size:28px;line-height:1.08;letter-spacing:-.035em}
+.cs .ds{margin:9px 0 20px;font-size:18px;line-height:1.42;color:#3A3A3F}
+.cs .b{margin-top:auto;width:100%}
+/* home: the same three, posters only */
+button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;border-radius:var(--r)}
+.hm .pz{height:236px}
+.hm .pz small{font-size:17px}
+.pz .b{position:absolute;left:18px;bottom:18px;z-index:1;min-height:46px;padding:8px 18px;border-radius:15px;font-size:17px}
+/* other cases: one plain list, every row reads the same way */
+.rows{background:var(--card);border-radius:var(--r);padding:4px 18px}
+.cr{display:grid;grid-template-columns:52px minmax(0,1fr) 22px;gap:14px;align-items:center;width:100%;padding:18px 0;border-top:1px solid var(--line)}
+.cr:first-child{border:0}
+.ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--ink);color:#fff}
+.ico svg{width:26px;height:26px}
+.cr-t small{display:block;font-size:15px;font-weight:600;line-height:1.3;color:var(--mute)}
+.cr-t em{color:var(--red);font-weight:700}
+.cr-t b{display:block;margin-top:2px;font-weight:800;font-size:20px;line-height:1.18;letter-spacing:-.02em}
+.cr-t span{display:block;margin-top:3px;font-size:16px;line-height:1.36;color:#3A3A3F}
+.cr .ar{color:var(--mute)}
+
+/* case page */
+.cp-n{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-6px;font-size:16px;font-weight:600;color:var(--mute)}
+.back{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:17px;color:var(--red)}
+.cp .lab{margin:6px 0 14px}
+.cp h1{font-size:clamp(26px,8.2vw,62px)}
+.cp h1,.nx b,.dp b{overflow-wrap:anywhere}
+.cp .lead{margin:14px 0 24px;color:var(--ink);font-size:20px}
+.cp-g{display:flex;flex-direction:column;gap:12px}
+.cp-l,.cp-r{display:contents}
+.shot{order:1}.acts{order:2}.role{order:3}.nums{order:4}.txt{order:5}.facts{order:6}
+.role{padding:18px 22px}
+.role small{display:block;font-size:16px;color:var(--mute);line-height:1.3}
+.role b{display:block;margin-top:3px;font-size:19px;line-height:1.32;letter-spacing:-.01em}
+.shot{display:block;width:100%;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.acts{padding:14px}.acts .b{width:100%}
+@media (max-width:979.98px){.cp-g.dk .shot{border-radius:var(--r) var(--r) 0 0}.cp-g.dk .acts{margin-top:-12px;border-radius:0 0 var(--r) var(--r)}}
+.cp>.pz{border-radius:var(--r);margin:6px 0 20px}
+.ex{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.facts{display:grid;gap:16px}
+.facts dt{font-size:16px;color:var(--mute);line-height:1.3}
+.facts dd{margin-top:2px;font-size:18px;font-weight:600;line-height:1.35}
+.nums{display:grid;gap:22px}
+.nums b{display:block;white-space:nowrap;font-weight:800;font-size:46px;line-height:1;letter-spacing:-.045em;color:var(--red);margin-bottom:8px}
+.nums span{font-size:18px;line-height:1.38}
+.tx h2,.nums h2{font-size:clamp(28px,7.4vw,38px)}
+.tx h2{margin-bottom:14px}
+.tx p{font-size:19px;line-height:1.5;max-width:36em}
+.tx+.tx{margin-top:34px}
+.tx .btns{margin-top:18px}
+.cp video{width:100%;border-radius:20px;background:#000}
+.cp .nx{margin-top:12px}
+.fin{margin:34px 2px 0;font-size:20px;line-height:1.4;font-weight:600}
+.fin+.nx{margin-top:16px}
+
+/* tiles. Colour carries meaning: red for the red certificate and the wins, gold for the gold medal, black for the main fact */
+.s2{margin-top:46px}
+.s2.fst{margin-top:30px}
+.s2>h2{margin-bottom:16px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:26px;padding:20px 18px;background:var(--card);overflow:hidden}
+.t.w2{grid-column:span 2;padding:24px 22px}
+.t.ink{background:var(--ink);color:#fff}
+.t.red{background:var(--red);color:#fff}
+.t.gold{background:linear-gradient(155deg,#F8EABB,#E7C56C 58%,#D3A23C);color:#2B1F06}
+.t h3,.t .h{font-weight:800;font-size:20px;line-height:1.14;letter-spacing:-.028em}
+.t.w2>h3,.t .h,.over h3{font-size:27px;line-height:1.1}
+.t p,.t .p{font-size:16px;line-height:1.4;margin-top:8px}
+.t small{font-size:16px;font-weight:600;color:var(--mute)}
+.t.ink small{color:#B9BAC0}
+.sm{min-height:148px}
+.sm h3{color:var(--red)}
+.sm p{color:#3A3A3F}
+.sm h3+p{margin-bottom:4px}
+.tall{justify-content:space-between;gap:38px}
+.mid{justify-content:space-between;gap:34px}
+.ic{width:48px;height:48px;margin-left:-4px}
+
+/* about */
+.ah{position:relative;height:clamp(380px,56svh,470px);border-radius:32px;overflow:hidden;background:var(--ink);color:#fff}
+.ah img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.ah::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(17,17,19,0) 42%,rgba(17,17,19,.78) 74%,#111113 100%)}
+.ah>div{position:absolute;inset:auto 0 0;z-index:1;padding:0 22px 24px}
+.ah p{margin-top:10px;font-size:18px;line-height:1.38;color:#ECECEF}
+.fu h3{margin-top:6px}
+.t .fact{display:flex;align-items:center;gap:16px;margin-top:26px;font-size:16px;line-height:1.35}
+.fact strong{font-weight:800;font-size:44px;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.t .ln{margin-top:20px;padding-top:16px;border-top:1px solid #36363B;color:#C9CAD0}
+.t.pic{padding:0;text-align:left}
+.pic img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:0 50%}
+.pt{display:flex;flex-direction:column;align-items:flex-start;padding:20px 22px 24px}
+.pill{padding:6px 13px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px;margin-bottom:12px}
+.big{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.big strong{font-weight:800;font-size:clamp(84px,25vw,120px);line-height:.86;letter-spacing:-.05em}
+.big svg{width:46%;max-width:240px;height:auto}
+.cl h3{margin-top:20px}
+.cl p{font-size:18px;color:#ECECEF}
+.cl small{margin-top:20px;padding-top:16px;border-top:1px solid #36363B}
+.over{min-height:400px;justify-content:flex-end;color:#fff;background:var(--ink)}
+.over img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 40%}
+.over::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(17,17,19,0) 38%,rgba(17,17,19,.84) 72%,#111113)}
+.over>div{position:relative;z-index:1}
+.over p{font-size:17px}
+.t.iv{padding:0}
+.iv-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.iv-p button{display:block;aspect-ratio:16/9;overflow:hidden}
+.iv-p button:first-child{grid-column:1/-1}
+.iv-p{position:relative}.iv-p button{position:relative}
+.iv-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.iv-t{padding:20px 22px 24px}
+.iv-t h3{margin-top:5px;font-size:27px;line-height:1.1}
+.t.hh{min-height:330px}
+.n{font-weight:800;font-size:66px;line-height:.86;letter-spacing:-.05em}
+.t.pod{padding:6px 22px}
+.pod li{padding:20px 0;border-top:1px solid rgba(255,255,255,.3)}
+.pod li:first-child{border:0}
+.pod strong{display:block;font-weight:800;font-size:31px;line-height:1.02;letter-spacing:-.04em}
+.pod b{display:block;margin-top:7px;font-weight:600;font-size:17px;line-height:1.3}
+.wins{grid-column:1/-1;background:var(--card);border-radius:26px;padding:4px 22px}
+.wins .t{display:block;padding:19px 0;border-top:1px solid var(--line);border-radius:0;background:none;overflow:visible}
+.wins .t:first-child{border:0}
+.wins em{display:block;font-weight:800;font-size:24px;line-height:1.08;letter-spacing:-.035em;color:var(--red)}
+.wins b{display:block;margin-top:7px;font-size:18px;line-height:1.28}
+.wins li>span{display:block;margin-top:4px;font-size:16px;line-height:1.38;color:#4A4B51}
+.ph{display:flex;gap:10px;margin:10px calc(-1*var(--side)) 0;padding:0 var(--side);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--side);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ph::-webkit-scrollbar{display:none}
+.ph button{flex:none;width:190px;height:250px;border-radius:22px;overflow:hidden;background:var(--soft);scroll-snap-align:start}
+.ph .w{width:310px}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips li{padding:8px 13px;border-radius:13px;background:var(--soft);font-weight:600;font-size:16px;line-height:1.3}
+.ink .chips li{background:var(--dark)}
+/* a skill reads top to bottom: what I do, with what, and one plain example with a tick */
+.sk{background:var(--card);border-radius:26px;padding:4px 22px}
+.bento .sk{grid-column:span 2}
+.sk>li{padding:22px 0;border-top:1px solid var(--line)}
+.sk>li:first-child{border:0}
+.sk h3{font-weight:800;font-size:25px;line-height:1.1;letter-spacing:-.03em;color:var(--red)}
+.sk p{margin-top:7px;font-size:18px;line-height:1.4;font-weight:500}
+.sk .eg{position:relative;margin-top:10px;padding-left:27px;font-size:16px;line-height:1.4;font-weight:400;color:#4A4B51}
+.sk .eg::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.6l4.6 4.6L17.2 5' fill='none' stroke='%23D9281A' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/contain no-repeat}
+.mth p{font-size:18px;color:#ECECEF}
+.bell{width:100%;height:auto;margin:18px 0 8px}
+.t.g{display:grid;gap:22px;padding:24px 22px}
+.t.g p{margin:0;font-size:17px;color:#3A3A3F}
+.t.gv{padding:26px 22px}
+.give{display:grid;gap:20px;font-size:17px;line-height:1.4}
+.give b{display:block;font-size:22px;font-weight:800;letter-spacing:-.025em;margin-bottom:3px}
+.give li>span{color:#D5D5DA}
+
+/* diplomas and contacts */
+.note{margin-top:28px;font-size:18px;line-height:1.45;color:#3A3A3F}
+.note a{display:inline-block;padding:10px 0;margin:-10px 0;font-weight:700;color:var(--red)}
+.note+.nx{margin-top:24px}
+.page h1+.ct-card{margin-top:22px}
+.sum .t{min-height:150px;padding-inline:15px;justify-content:space-between;gap:20px;color:#fff}
+.sum strong{font-weight:800;font-size:clamp(19px,5.8vw,32px);line-height:1.05;letter-spacing:-.04em}
+.sum p{margin:0;font-weight:500;font-size:15.5px;letter-spacing:-.015em}
+.c1{background:var(--red)}.c2{background:#6A24F2}.c3{background:#14802A}
+.dpt{width:100%;padding:0 0 22px;align-items:center;text-align:center;border-radius:var(--r)}
+.fan{display:flex;justify-content:center;align-items:center;width:100%;height:210px;background:var(--soft)}
+.fan img{width:134px;height:150px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(17,17,19,.26))}
+.fan img:nth-child(1){transform:rotate(-8deg) translate(16px,8px)}
+.fan img:nth-child(2){position:relative;z-index:1;height:178px}
+.fan img:nth-child(3){transform:rotate(8deg) translate(-16px,8px)}
+.tt{display:flex;flex-direction:column;align-items:center;width:100%;padding:20px 22px 0}
+.tt .b{width:100%;margin-top:18px}
+.dp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
+.dp button{display:flex;flex-direction:column;gap:14px;background:var(--card);border-radius:24px;padding:10px 10px 18px;min-width:0}
+.dp button>span:last-child{padding:0 6px}
+.dp .im{display:grid;place-items:center;width:100%;height:158px;border-radius:16px;background:var(--soft)}
+.dp img{max-width:86%;max-height:132px;box-shadow:0 4px 12px rgba(17,17,19,.2)}
+.dp em{display:block;font-weight:700;color:var(--red);font-size:15px;line-height:1.3;margin-bottom:4px}
+.dp b{display:block;font-size:17px;line-height:1.22;letter-spacing:-.015em}
+.dp small{display:block;font-size:15px;line-height:1.36;color:var(--mute);margin-top:5px}
+.ct-card>p{font-size:18px;line-height:1.42;color:#ECECEF}
+.ct-card>.b{margin-top:20px;min-height:64px;font-size:19px}
+.ct{display:grid;margin-top:20px}
+.ct li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #36363B}
+.ct li:last-child{padding-bottom:0}
+.ct small{display:block;font-size:15px;color:#B9BAC0}
+.ct b{font-size:18px}
+.ct .b{min-height:46px;padding:8px 14px;font-size:16px;border-radius:14px}
+@media (max-width:384px){
+  .me{gap:8px}.me img{width:36px;height:36px}.me b{font-size:15.5px}.b.wr{padding:8px 12px;font-size:15px}
+  .t{padding:18px 14px}.t h3{font-size:18.5px}.t p{font-size:15px}
+  .go>h2{gap:10px;font-size:29px}.go>h2 i{width:40px;height:40px;font-size:21px}
+}
+@media (max-width:350px){.ct li{grid-template-columns:minmax(0,1fr)}.go>h2{font-size:26px}}
+
+/* deck viewer and photo viewer */
+.dv{position:fixed;inset:0;z-index:90;background:#18181A;display:flex;flex-direction:column}
+.dv-h{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--ink);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+.dv-h div{min-width:0}
+.dv-h b{display:block;font-size:17px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-h small{font-size:14px;color:#BFC0C6;line-height:1.3;display:block}
+.dv-h .b{flex:none;min-height:46px;padding:8px 18px;font-size:16px;border-radius:14px}
+.dv-b{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 10px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:14px}
+.dv-b figure{margin:0;width:100%;max-width:1080px;flex:none}
+.pan{overflow:hidden;border-radius:12px}
+.pan img{width:100%;height:auto;min-height:120px;background:#fff;cursor:zoom-in}
+.z .pan{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.z .pan img{width:230%;max-width:none;cursor:zoom-out}
+.dv-b figcaption{color:#B9BAC0;font-size:14px;text-align:center;margin-top:6px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(17,17,19,.94);display:grid;place-items:center;padding:64px 12px}
+.lb img{max-height:78vh;border-radius:16px}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.17);color:#fff;font-size:26px;text-align:center}
+.lb .x{top:calc(12px + env(safe-area-inset-top,0px));right:12px}
+.lb .p{left:calc(50% - 62px)}.lb .n{left:calc(50% + 10px)}.lb .p,.lb .n{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+
+.dv-b>.b{flex:none;margin:6px auto 10px}
+.sheet{flex:none;width:100%;max-width:820px;padding:28px 22px 30px;border-radius:24px;background:var(--card);color:var(--ink)}
+.sheet h2{font-size:25px;line-height:1.18;letter-spacing:-.03em}
+.sheet section{margin-top:24px}
+.sheet h3{font-weight:800;font-size:21px;line-height:1.2;letter-spacing:-.02em;color:var(--red)}
+.sheet p,.sheet li{font-size:19px;line-height:1.46}
+.sheet p{margin-top:5px}
+.sheet ul{display:grid;gap:8px;margin-top:9px}
+.sheet li{position:relative;padding-left:20px}
+.sheet li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--red)}
+
+@media (min-width:640px){
+  .wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;background:none}
+  .wins .t{padding:22px;border:0;border-radius:26px;background:var(--card)}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cases{gap:16px}
+  .cs{flex-direction:row}
+  .pz{flex:0 0 50%;height:auto;min-height:250px}
+  .hero .btns{grid-template-columns:repeat(2,auto);justify-content:start}
+  .all{width:auto;min-width:280px;display:inline-flex}
+  .nums{grid-template-columns:repeat(3,minmax(0,1fr))}.nums h2{grid-column:1/-1}
+  .nums b{font-size:clamp(34px,5vw,46px)}
+  .dp{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{padding:32px 30px}
+  .give{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+  .t.g{grid-template-columns:repeat(3,minmax(0,1fr))}.t.g p{grid-column:1/-1}
+  .tt .b{width:auto;min-width:240px}
+  .ct-card>.b{display:inline-flex;min-width:320px}
+}
+@media (min-width:980px){
+  :root{--tab:0px;--side:24px;--r:32px}
+  body{font-size:18px}
+  .tab{display:none}
+  .top{position:sticky;top:0;z-index:20;background:rgba(244,244,242,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .top>div{padding-block:14px}
+  .nav{display:flex;gap:2px;margin-left:auto}
+  .nav{align-items:center;gap:0}
+  .nav button{position:relative;display:flex;align-items:center;gap:9px;min-height:46px;padding:0 10px;border-radius:14px;font-weight:600;font-size:17px;color:var(--mute);transition:color .2s}
+  .nav [data-to=home]{margin-right:14px;padding:0 14px}
+  .nav button{white-space:nowrap}
+  .nav .on{color:var(--ink)}
+  .nav [data-n]:not([data-n="1"]){margin-left:22px}
+  .nav [data-n]:not([data-n="1"])::before,.nav [data-n]:not([data-n="1"])::after{content:"";position:absolute;left:-20px;top:50%;width:22px;height:2px;margin-top:-1px;border-radius:1px;background:#C6C6C0}
+  .b.wr{display:none}
+  .eb{font-size:19px;margin-bottom:12px}.ah .eb{font-size:20px;margin-bottom:8px}
+  .sum .t{min-height:190px;padding-inline:26px}.sum strong{font-size:clamp(26px,2.6vw,32px)}.sum p{font-size:18px;letter-spacing:0}
+  .note{font-size:21px;margin-top:40px}
+  .page{padding-top:36px}
+  .lead{font-size:22px}
+  .go{margin-top:104px}
+  .go>h2{gap:20px}.go>h2 i{width:64px;height:64px;font-size:34px}
+  .go>h2+*:not(.lead),.go>.lead+*{margin-top:30px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:620px;border-radius:40px}
+  .hero-p{grid-column:2;grid-row:1;height:auto}
+  .hero-p img{position:absolute;inset:0;object-position:50% 8%}
+  .hero-p::after{background:linear-gradient(90deg,var(--ink) 0,rgba(17,17,19,0) 40%)}
+  .hero-t{grid-column:1;grid-row:1;z-index:1;margin:0;align-content:center;gap:26px;padding:48px 0 48px 60px}
+  .hero-t p{font-size:23px;max-width:22em}
+  .star{font-size:19px}
+  .card{padding:42px 44px}
+  .li{font-size:20px;gap:16px}
+  .two{gap:18px}
+  .cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .cs{flex-direction:column}
+  .pz{flex:none;height:248px;min-height:0;padding:26px 28px}
+  .pz strong{font-size:36px}
+  .page .lead+.cases{margin-top:32px}
+  .cs-t{padding:26px 28px 28px}
+  .cs .nm{font-size:30px}
+  .rows{padding:6px 32px}
+  .cr{grid-template-columns:60px minmax(0,1fr) 28px;gap:24px;padding:22px 0}
+  .ico{width:60px;height:60px;border-radius:18px}.ico svg{width:30px;height:30px}
+  .cr-t{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:0 32px;align-items:center}
+  .cr-t small{grid-column:1;font-size:16px}.cr-t b{grid-column:1;font-size:23px}.cr-t span{grid-column:2;grid-row:1/span 2;margin:0;font-size:18px}
+  .cr .ar{width:28px;height:28px}
+  .nx{padding:38px 44px;margin-top:72px}
+  .nx b{font-size:46px}.nx em{font-size:20px}.nx small{font-size:18px}
+  .nx>i{width:84px;height:84px}.nx .ar{width:38px;height:38px}
+  .cp .lab{margin:8px 0 14px}
+  .cp-g{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,28vw,360px);gap:20px;align-items:start}
+  .cp>.pz{height:300px;padding:44px 48px;border-radius:40px;margin:14px 0 36px}.cp>.pz small{font-size:22px}.cp>.pz strong{font-size:64px;max-width:none}
+  .cp>.pz.alfa img{height:270px;right:70px}.cp>.pz.sber img{height:272px;right:90px}.cp>.pz.b2b img{height:330px;bottom:-60px;right:0}
+  .cp-l,.cp-r{display:grid;gap:20px}.cp-r{position:sticky;top:96px}
+  .shot{order:0}.acts{order:-1;padding:20px}.role,.facts{order:0;padding:26px 28px}.facts{order:1}
+  .tx .btns{justify-content:start}
+  .cp .nx{margin-top:20px}
+  .nums b{font-size:clamp(33px,3.5vw,46px)}
+  .nums span{font-size:17px}
+  .ah{height:480px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);border-radius:40px}
+  .ah img{left:auto;right:0;width:47%;object-position:50% 6%}
+  .ah::after{left:auto;right:-1px;width:48%;background:linear-gradient(90deg,#111113,rgba(17,17,19,.88) 10%,rgba(17,17,19,.5) 27%,rgba(17,17,19,0) 58%)}
+  .ah>div{position:relative;align-self:center;padding:0 0 0 60px}
+  .ah p{font-size:23px;max-width:20em}
+  .s2{margin-top:84px}.s2.fst{margin-top:44px}
+  .s2>h2{margin-bottom:28px}
+  .bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .t{border-radius:32px;padding:28px 26px}
+  .t.w2,.d2{grid-column:span 2;padding:36px 38px}
+  .t h3{font-size:24px}.t.w2>h3,.t .h,.over h3{font-size:34px}
+  .t p,.t .p{font-size:18px}
+  .sm{min-height:178px}
+  .t.pic{padding:0}.pt{padding:28px 34px 32px}
+  .crs .pic{grid-row:span 2}.crs .mid{grid-column:span 2;padding:32px 36px}.crs .mid h3{font-size:28px}
+  .t .fact{margin-top:auto;font-size:18px;padding-top:24px}.fact strong{font-size:60px}
+  .big strong{font-size:150px}
+  .cl small{margin-top:auto}
+  .cl p{margin-bottom:28px}
+  .over{min-height:430px}
+  .t.w2.iv{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;padding:0}
+  .iv-p{align-self:stretch;min-height:310px;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}.iv-p button{aspect-ratio:auto;min-height:0}.iv-p button:first-child{grid-column:1;grid-row:1/span 2}
+  .iv-t{padding:32px 44px}.iv-t h3{font-size:34px;margin-top:8px}
+  .hm .pz{height:300px;padding:28px 30px}.hm .pz .b{left:28px;bottom:28px}.hm .pz.alfa img{height:180px}.hm .pz.sber img{height:236px}.hm .pz.b2b img{height:246px}
+  .t.hh{min-height:340px}.n{font-size:92px}
+  .t.pod{padding:14px 38px;justify-content:space-between}
+  .pod li{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .pod strong{font-size:44px}.pod b{font-size:19px}
+  .wins{grid-column:span 2;gap:18px}
+  .wins .t{padding:26px 26px;border-radius:32px}.wins em{font-size:27px}
+  .sk{border-radius:32px;padding:12px 38px;display:flex;flex-direction:column}
+  .sk>li{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+  .sk h3{font-size:28px}.sk p{font-size:18px}.sk .eg{font-size:17px}
+  .sk.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0;background:none}
+  .sk.four>li{justify-content:flex-start;padding:32px 38px;border:0;border-radius:32px;background:var(--card)}
+  .tm .red{justify-content:flex-end}.tm .red h3{font-size:clamp(40px,4.3vw,56px);line-height:1.04;letter-spacing:-.04em}
+  .bell{margin:auto 0 18px;padding-top:26px}
+  .tm   .t.g{padding:36px 38px}.t.g p{font-size:18px}
+  .gv{padding:42px 44px}
+  .give{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dpt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;text-align:left}
+  .fan{height:320px;overflow:hidden}.fan img{width:min(190px,14.5vw);height:210px}.fan img:nth-child(2){height:250px}
+  .tt{align-items:flex-start;padding:0 48px}
+  .ct-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;align-items:start}
+  .ct-card>p{font-size:25px;line-height:1.36}
+  .ct-card>.b{grid-column:1;justify-self:start;margin-top:28px;padding:12px 32px}
+  .ct{grid-column:2;grid-row:1/span 2;margin:0}.ct li:first-child{border:0;padding-top:0}
+  .ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,22vw,270px);gap:18px;margin:18px 0 0;padding:0;overflow:visible}
+  .ph button:nth-child(n+8){display:none}
+  .ph button,.ph .w{width:auto;height:100%}.ph .w{grid-column:span 2}
+  .z .pan img{width:170%}
+  .sheet{margin:26px 0;padding:52px 58px 58px;border-radius:36px}.sheet h2{font-size:36px}.sheet section{margin-top:32px}.sheet h3{font-size:24px}.sheet p,.sheet li{font-size:21px}
+  .fin{font-size:26px;margin-top:56px}
+  .lb .p,.lb .n{bottom:auto;top:50%}.lb .p{left:20px}.lb .n{left:auto;right:20px}
+}
+@media (min-width:980px) and (max-width:1139.98px){.nav [data-to=home]{display:none}.nav button{padding:0 7px}.nav [data-n]:not([data-n="1"]){margin-left:20px}.nav [data-n]:not([data-n="1"])::before,.nav [data-n]:not([data-n="1"])::after{left:-17px;width:20px}}
+@media (max-width:340px){.tab{grid-template-columns:46px repeat(5,minmax(0,1fr))}.tab button{font-size:10.5px}.hero .b.red{white-space:normal}}
+@media (min-width:1180px){
+  .dp{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+  .dp .im{height:190px}.dp img{max-height:158px}
+  .dp b{font-size:16px}
+}
+/* motion */
+.b:active,.nx:active,.cs:active,button.pz:active{transform:scale(.985)}
+.tab button:active>i{transform:scale(.92)}
+@media (prefers-reduced-motion:no-preference){
+  .view,.cp{animation:page .28s cubic-bezier(.23,1,.32,1)}
+  .tab .ok>i,.nav .ok>i,.go>.ok>i{animation:tick .32s cubic-bezier(.23,1,.32,1)}
+  .tab [data-n]::after,.nav [data-n]::after{transition:transform .4s cubic-bezier(.4,.1,.2,1)}
+  .mo .big svg{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.3,.7,.3,1) .1s}.mo .big.in svg{clip-path:inset(0 0 0 0)}
+  .mo .bell .cv{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.4,.2,.3,1)}.mo .bell.in .cv{stroke-dashoffset:0}
+  .mo .bell .tl{opacity:0;transition:opacity .35s .85s}.mo .bell.in .tl{opacity:1}
+  .mo }
+@keyframes tick{from{transform:scale(.6)}}
+@keyframes page{from{opacity:0;transform:translateY(8px)}}
+@media (hover:hover){
+  .b.red:hover,.nx:hover{background:var(--red-d)}
+  .b.soft:hover,.nav button:not(.on):hover{background:#DADAD5}
+  .b.ink:hover,.cs:hover .b.ink{background:var(--red)}
+  .b.glass:hover{background:rgba(255,255,255,.26)}
+  .b.dark:hover{background:#3A3A3F}
+  .cs:hover{transform:translateY(-4px);box-shadow:0 22px 46px rgba(17,17,19,.12)}
+  .cs:hover .pz img,button.pz:hover img{transform:scale(1.05)}
+  .ph button:hover img,.iv-p button:hover img{transform:scale(1.03)}
+  .dp button:hover,.dpt:hover{box-shadow:0 14px 34px rgba(17,17,19,.1)}
+  .cr:hover b,.cr:hover .ar{color:var(--red)}
+  .cr:hover .ar{transform:translateX(5px)}
+  .cr .ar{transition:transform .25s}
+  .back:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header class="top"><div>
+  <button class="me" data-to="home" aria-label="На главную"><img src="img/ava.jpg" alt="" width="240" height="240"><b>Елизавета Костюхина</b></button>
+  <nav class="nav" aria-label="Разделы"><button data-to="home">Главная</button><button data-to="about" data-n="1"><i>1</i>Обо мне</button><button data-to="cases" data-n="2"><i>2</i>Кейсы</button><button data-to="skills" data-n="3"><i>3</i>Навыки</button><button data-to="diplomas" data-n="4"><i>4</i>Дипломы</button><button data-to="contacts" data-n="5"><i>5</i>Контакты</button></nav>
+  <a class="b ink wr" href="https://t.me/liKostEl" target="_blank" rel="noopener">Написать</a>
+</div></header>
+
+<main>
+<section class="view" data-v="home">
+  <div class="hero">
+    <div class="hero-p"><img src="img/portrait.jpg" alt="Елизавета Костюхина" width="666" height="1000"></div>
+    <div class="hero-t">
+      <h1>Елизавета Костюхина</h1>
+      <p>Продуктовый аналитик и тимлид. Опираюсь на данные, веду команду и довожу продукт до результата.</p>
+      <ul class="star"><li>Победитель ДПО Альфа-⁠Банка</li><li>3 место в кейс-школе <span class="nb">«Альфа-⁠Будущее»</span></li></ul>
+      <div class="btns"><button class="b red" data-to="about">Познакомиться за 5 шагов<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></button><button class="b glass" data-to="cases">Сразу к кейсам</button></div>
+    </div>
+  </div>
+
+  <section class="go"><h2 data-n="1"><i>1</i>Познакомьтесь со мной</h2>
+    <div class="bento">
+      <div class="t w2 over hh"><img src="img/n2.jpg" alt="Елизавета с командой на кейс-чемпионате" width="1600" height="1200" loading="lazy"><div><h3>Учусь в&nbsp;Финуниверситете и&nbsp;собираю команды</h3><p>Поступила на бюджет по олимпиаде, решаю кейсы банков.</p></div></div>
+      <div class="t ink tall"><strong class="n">55+</strong><div><h3>клиентов</h3><p>Веду каждый день в онлайн-школе</p></div></div>
+      <div class="t gold tall"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l6 13M33 4l-6 13"/><circle cx="24" cy="30" r="13.500"/><path d="M24 23l2.200 4.500 4.900.700-3.500 3.500.800 4.900-4.400-2.300-4.400 2.300.800-4.900-3.500-3.500 4.900-.700z"/></svg><div><h3>Золотая медаль</h3><p>Правительства Москвы</p></div></div>
+    </div>
+    <button class="b soft all" data-to="about">Подробнее обо мне<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></button></section>
+
+  <section class="go"><h2 data-n="2"><i>2</i>Посмотрите кейсы</h2><p class="lead">За них я получила победу, 3 место и внедрение.</p>
+    <div class="cases hm" id="homeCases"></div>
+    <button class="b soft all" data-to="cases">Все кейсы<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></button></section>
+
+  <section class="go"><h2 data-n="3"><i>3</i>Проверьте навыки</h2><p class="lead">Чем я решаю такие задачи.</p>
+    <div class="two">
+      <div class="card red"><h3>Лидерство, soft skills</h3><ul class="li"><li>Тимлид на кейс-чемпионатах и хакатонах</li><li>Собираю команду с нуля и распределяю роли</li><li>Держу фокус и сроки</li><li>Защищаю решения перед <span class="nb">топ-⁠менеджментом</span></li></ul></div>
+      <div class="card ink"><h3>Аналитика, hard skills</h3><ul class="li"><li>Сильная математика и статистика</li><li>SQL, Python, Excel</li><li>Продуктовые метрики и <span class="nb">A/B-⁠тесты</span></li><li>Дашборды, <span class="nb">юнит-экономика</span> и финмодели</li></ul></div>
+    </div>
+    <button class="b soft all" data-to="skills">Все навыки<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></button></section>
+
+  <section class="go"><h2 data-n="4"><i>4</i>Откройте дипломы</h2><p class="lead">Чем подтверждаю победы и курсы.</p>
+    <button class="t dpt" data-to="diplomas"><span class="fan"><img src="docs/dip_sber/p-1.jpg" alt="" loading="lazy"><img src="docs/dip_alfa3/p-1.jpg" alt="" loading="lazy"><img src="docs/dip_dpo/p-1.jpg" alt="" loading="lazy"></span><span class="tt"><span class="h">10 дипломов и сертификатов</span><span class="p">Альфа-⁠Банк, СберОбразование, MIR, Cup Moscow</span><span class="b soft">Все дипломы<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></span></span></button></section>
+
+  <section class="go" id="write"><h2 data-n="5"><i>5</i>Напишите мне</h2>
+    <div class="card ink ct-card"><p>Расскажу о любом кейсе, отвечу на вопросы и пришлю остальные дипломы.</p>
+      <a class="b red" href="https://t.me/liKostEl" target="_blank" rel="noopener">Написать в Telegram<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
+      <ul class="ct"><li><span><small>Telegram</small><b id="c-tg">@liKostEl</b></span><button class="b dark" data-copy="c-tg">Копировать</button></li><li><span><small>Телефон</small><b id="c-phone">+7 (926) 372-44-31</b></span><button class="b dark" data-copy="c-phone">Копировать</button></li><li><span><small>Почта</small><b id="c-mail">kelizaveta1212<wbr>@gmail.com</b></span><button class="b dark" data-copy="c-mail">Копировать</button></li></ul></div></section>
+</section>
+
+<section class="view page" data-v="cases" hidden>
+  <div id="caseList">
+    <p class="eb">Шаг 2 из 5</p><h1>Кейсы для банков</h1>
+    <p class="lead">Начните с трёх главных: за них я получила победу, 3 место и внедрение.</p>
+    <div class="cases" id="listMain"></div>
+    <div class="s2"><h2>Ещё для банков</h2><div class="rows" id="listMore"></div></div>
+    <div class="s2"><h2>Другие проекты</h2><div class="rows" id="listOther"></div></div>
+    <button class="nx" data-to="skills"><span><small>Дальше, шаг 3 из 5</small><b>Навыки</b><em>Продукт, аналитика, команда и ИИ</em></span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></button>
+  </div>
+  <article class="cp" id="caseOpen" hidden></article>
+</section>
+
+<section class="view page" data-v="about" hidden>
+  <div class="ah"><img src="img/me2.jpg" alt="Елизавета Костюхина защищает кейс на «Альфа-Будущем»" width="655" height="1066">
+    <div><p class="eb">Шаг 1 из 5</p><h1>Обо мне</h1><p>Костюхина Елизавета Алексеевна. Учусь, веду клиентов и решаю кейсы банков.</p></div></div>
+
+  <div class="s2"><h2>Учёба и увлечения</h2><div class="bento">
+    <div class="t w2 ink fu"><small>Бизнес-информатика</small><h3>Финансовый университет при Правительстве РФ</h3>
+      <p class="fact"><strong>16 мест</strong><span>было на бюджете.<br>Поступила по олимпиаде</span></p><p class="ln">Состою в Центре компетенций Финуниверситета</p></div>
+    <div class="t red tall"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 37H9a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v14"/><path d="M13 16h18M13 23h11"/><circle cx="37" cy="32" r="5.500"/><path d="M34 36.700V44l3-2 3 2v-7.300"/></svg>
+      <div><h3>Красный аттестат</h3><p>Физмат-школа №&nbsp;58 при школе №&nbsp;57</p></div></div>
+    <div class="t gold tall"><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l6 13M33 4l-6 13"/><circle cx="24" cy="30" r="13.500"/><path d="M24 23l2.200 4.500 4.900.700-3.500 3.500.800 4.900-4.400-2.300-4.400 2.300.800-4.900-3.500-3.500 4.900-.700z"/></svg>
+      <div><h3>Золотая медаль</h3><p>Правительства Москвы «За особые успехи в обучении»</p></div></div>
+    <div class="t mid d2"><small>Спорт</small><div><h3>Золотой значок ГТО</h3><p>Разряд по биатлону и лыжным гонкам</p></div></div>
+    <div class="t mid d2"><small>Музыка</small><div><h3>Гусли и фортепиано</h3><p>Предпрофес&shy;сиональное образование</p></div></div>
+  </div></div>
+
+  <div class="s2"><h2>Курсы</h2><div class="bento crs">
+    <div class="t w2 pic"><img src="img/n3.jpg" alt="Защита B2B+ на ДПО Альфа-Банка" width="1320" height="606" loading="lazy">
+      <span class="pt"><span class="pill">Победитель</span><span class="h">ДПО Альфа-⁠Банка</span><span class="p">Программа «Навыки <span class="nb">продакт-⁠менеджера</span>» вместе с Финуниверситетом. Мой проект: B2B+, безопасная оптовая сделка внутри Альфы.</span></span></div>
+    <div class="t mid"><small>Завершила</small><div><h3>Продуктовый менеджмент</h3><p>Курс и онлайн-практика Альфа-⁠Банка</p></div></div>
+    <div class="t mid"><small>Заканчиваю</small><div><h3>Анализ и инженерия данных</h3><p>Simulative: от сбора данных до выводов для бизнеса</p></div></div>
+  </div></div>
+
+  <div class="s2"><h2>Опыт</h2><div class="bento">
+    <div class="t w2 ink cl"><div class="big"><strong>55+</strong><svg viewBox="0 0 220 100" aria-hidden="true"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="6.500" fill="#EF3F2E"/></pattern></defs><rect width="220" height="100" fill="url(#dots)"/></svg></div>
+      <h3>клиентов веду каждый день</h3><p>Анализирую их метрики и слежу за динамикой.</p><small>Куратор-аналитик, <span class="nb">онлайн-школа</span> «100б»</small></div>
+    <div class="t w2 over"><img src="img/n2.jpg" alt="Команда на кейс-чемпионате" width="1600" height="1200" loading="lazy"><div><h3>Тимлид и аналитик</h3><p>Собираю команды, решаю кейсы Альфа-⁠Банка, Сбера и <span class="nb">Т-Банка</span>, защищаю решения перед экспертами.</p></div></div>
+    <div class="t w2 iv">
+      <div class="iv-p"><button data-ph="12" aria-label="Открыть фото: интервью в школе"><img src="img/i1.jpg" alt="Елизавета берёт интервью в школе, титр «ученица школы 58»" width="1278" height="719" loading="lazy"></button><button data-ph="13" aria-label="Открыть фото: интервью в школе"><img src="img/i2.jpg" alt="Елизавета берёт интервью в школе" width="1258" height="708" loading="lazy"></button><button data-ph="14" aria-label="Открыть фото: интервью в школе"><img src="img/i3.jpg" alt="Елизавета берёт интервью в школе" width="1258" height="708" loading="lazy"></button></div>
+      <div class="iv-t"><small>Школа №&nbsp;58</small><h3>Запустила интервью в школе</h3><p>Сама брала интервью у администрации и учителей. Сейчас это помогает говорить с клиентами: для B2B+ провела 13&nbsp;интервью.</p></div></div>
+  </div><div class="ph" id="photos"></div></div>
+
+  <div class="s2"><h2>Результаты</h2><div class="bento">
+    <ul class="t w2 red pod"><li><strong>Победитель</strong><b>ДПО <span class="nb">Альфа-⁠Банка</span> «Навыки <span class="nb">продакт-⁠менеджера»</span>, проект B2B+</b></li><li><strong>3 место</strong><b><span class="nb">Кейс-школа</span> <span class="nb">«Альфа-⁠Будущее»</span>: персонализация для среднего и крупного бизнеса</b></li><li><strong>Внедрение</strong><b>Продукт «Твой ход» будет внедряться в Пространство экспериментов СберОбразования</b></li></ul>
+    <ul class="wins">
+      <li class="t"><em>Финалист</em><b>Хакатон «ИИ&nbsp;для образования»</b><span>СберОбразование и Школа&nbsp;21, проект «Твой ход»</span></li>
+      <li class="t"><em>Финалист</em><b>Всероссийский конкурс студенческих инициатив</b><span>Центр стратегических разработок, проект об экономии энергии</span></li>
+      <li class="t"><em>Топ-⁠25%</em><b>Changellenge Cup Moscow 2025</b><span>Кейс Авито, была тимлидом</span></li>
+      <li class="t"><em>Призёр</em><b><span class="nb">Кейс-чемпионат</span> MIR 2025</b><span>ESG-контроль для «Технополиса Москва»</span></li>
+      <li class="t"><em>2 место</em><b><span class="nb">Кейс-чемпионат</span> Skolkovo Start</b><span>Была тимлидом и аналитиком, прошла тренинг Skolkovo</span></li>
+      <li class="t"><em>Участник и призёр</em><b>Хакатоны на 48 часов</b><span>Проектировала интерфейс и защищала прототип</span></li>
+      <li class="t"><em>Участник</em><b>Акселератор Сбера и <span class="nb">Финуниверситета</span></b><span>Команда сделала <span class="nb">IT-⁠продукт</span> с нуля и защитила его</span></li>
+      <li class="t"><em>Участник</em><b>Alfa Hack и кампус Альфа-⁠Банка</b><span>Сделали ИИ, который ищет ответы в данных, и прошли отбор</span></li>
+    </ul>
+  </div></div>
+
+
+  <button class="nx" data-to="cases"><span><small>Дальше, шаг 2 из 5</small><b>Кейсы</b><em>За что я получила эти места</em></span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></button>
+</section>
+
+<section class="view page" data-v="skills" hidden>
+  <p class="eb">Шаг 3 из 5</p><h1>Навыки</h1>
+  <p class="lead">Понимаю клиента, проверяю цифрами и веду команду к результату. Под каждым навыком пример, где я его применила.</p>
+
+  <div class="s2 fst"><h2>Продукт</h2><ul class="sk four">
+    <li><h3>Исследую клиентов</h3><p>CustDev, глубинные интервью, CJM</p><p class="eg">Опросила 26 оптовиков и провела 13&nbsp;интервью для B2B+</p></li>
+    <li><h3>Проверяю гипотезы</h3><p>Fake door, A/B-⁠тесты, <span class="nb">юзабилити-тесты</span></p><p class="eg">Проверила спрос на <span class="nb">«Альфа-⁠Трекер»</span>: кнопку нажал 31&nbsp;человек из&nbsp;35</p></li>
+    <li><h3>Считаю экономику</h3><p>North Star Metric, воронка AARRR, <span class="nb">юнит-экономика</span>, <span class="nb">бизнес-модель</span></p><p class="eg">Посчитала для B2B+: покупатель приносит 59&nbsp;200&nbsp;₽, а&nbsp;привлечь его стоит 3&nbsp;500&nbsp;₽</p></li>
+    <li><h3>Собираю прототипы</h3><p>Figma, приложения и MVP, вайбкодинг с&nbsp;ИИ</p><p class="eg">Сделала прототипы B2B+ и <span class="nb">«Альфа-⁠Трекера»</span></p></li>
+  </ul></div>
+
+  <div class="s2"><h2>Аналитика</h2><div class="bento">
+    <div class="t w2 ink mth"><h3>Сильная математика</h3><p>Нахожу закономерности в данных и отличаю реальный эффект от случайности.</p>
+      <svg class="bell" viewBox="0 0 320 116" aria-hidden="true"><path d="M237.5 108 L237.5 79.1 L242.1 83.1 L246.7 86.6 L251.2 89.8 L255.8 92.7 L260.4 95.2 L265.0 97.4 L269.6 99.3 L274.2 100.9 L278.8 102.3 L283.3 103.4 L287.9 104.4 L292.5 105.1 L297.1 105.8 L301.7 106.3 L306.2 106.7 L310.8 107.0 L315.4 107.2 L320.0 107.4 L320 108 Z" fill="#EF3F2E" class="tl"/><path class="cv" pathLength="1" d="M0.0 107.4 L5.0 107.2 L10.0 106.9 L15.0 106.6 L20.0 106.1 L25.0 105.5 L30.0 104.7 L35.0 103.8 L40.0 102.6 L45.0 101.2 L50.0 99.5 L55.0 97.4 L60.0 95.0 L65.0 92.2 L70.0 89.0 L75.0 85.4 L80.0 81.3 L85.0 76.8 L90.0 72.0 L95.0 66.8 L100.0 61.3 L105.0 55.6 L110.0 49.8 L115.0 44.0 L120.0 38.3 L125.0 32.9 L130.0 27.8 L135.0 23.3 L140.0 19.4 L145.0 16.2 L150.0 13.9 L155.0 12.5 L160.0 12.0 L165.0 12.5 L170.0 13.9 L175.0 16.2 L180.0 19.4 L185.0 23.3 L190.0 27.8 L195.0 32.9 L200.0 38.3 L205.0 44.0 L210.0 49.8 L215.0 55.6 L220.0 61.3 L225.0 66.8 L230.0 72.0 L235.0 76.8 L240.0 81.3 L245.0 85.4 L250.0 89.0 L255.0 92.2 L260.0 95.0 L265.0 97.4 L270.0 99.5 L275.0 101.2 L280.0 102.6 L285.0 103.8 L290.0 104.7 L295.0 105.5 L300.0 106.1 L305.0 106.6 L310.0 106.9 L315.0 107.2 L320.0 107.4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M0 108H320" stroke="#4A4B51" stroke-width="2"/></svg>
+      <ul class="chips"><li>Матанализ</li><li>Линейная алгебра</li><li>Теория вероятностей</li><li>Матстатистика</li><li>Дискретная математика</li><li>Проверка гипотез</li></ul></div>
+    <ul class="sk">
+    <li><h3>Данные</h3><p>SQL и базы данных, Python (pandas, NumPy), Excel, дашборды</p><p class="eg">Разобрала 6&nbsp;906 вопросов школьников для проекта «Твой ход»</p></li>
+    <li><h3>Эксперименты</h3><p>Дизайн <span class="nb">A/B-⁠теста</span>, статзначимость</p><p class="eg">Спланировала <span class="nb">A/B-⁠тест</span> на 2&nbsp;000 клиентов для <span class="nb">«Альфа-⁠Трекера»</span></p></li>
+    <li><h3>Продуктовые метрики</h3><p>Retention, LTV, CAC, конверсия</p><p class="eg">Выбрала главную метрику <span class="nb">«Альфа-⁠Трекера»</span>: сколько лишних списаний остановили клиенты</p></li>
+    <li><h3>Бизнес-метрики</h3><p>Выручка, маржинальность, ROI, окупаемость</p><p class="eg">Посчитала финмодель B2B+: проект окупается за&nbsp;2,2&nbsp;года</p></li>
+    </ul>
+  </div></div>
+
+  <div class="s2"><h2>Команда</h2><div class="bento tm">
+    <div class="t w2 red"><h3>Держу фокус команды до конца проекта, даже когда сроки сжаты</h3></div>
+    <ul class="sk">
+    <li><h3>Собираю команду</h3><p>С нуля, в том числе распределённую</p><p class="eg">Была тимлидом на Skolkovo Start, заняли 2&nbsp;место</p></li>
+    <li><h3>Планирую работу</h3><p>Делю задачу на шаги, ставлю приоритеты и сроки</p><p class="eg">Координировала команду в&nbsp;кейсе <span class="nb">Альфа-⁠Банка</span>, заняли 3&nbsp;место</p></li>
+    <li><h3>Развиваю людей</h3><p>Слежу за прогрессом: новичку помогаю, сильному даю задачи сложнее</p><p class="eg">Каждый день веду 55+ клиентов <span class="nb">онлайн-школы</span></p></li>
+    <li><h3>Защищаю решения</h3><p>Перед экспертами, инвесторами и <span class="nb">топ-⁠менеджментом</span></p><p class="eg">Защитила B2B+ и стала победителем ДПО <span class="nb">Альфа-⁠Банка</span></p></li>
+    </ul>
+  </div></div>
+
+  <div class="s2"><h2>ИИ и инструменты</h2><div class="t g">
+    <div><h3>ИИ</h3><ul class="chips"><li>Claude</li><li>ChatGPT</li><li>Вайбкодинг</li></ul></div>
+    <div><h3>Данные</h3><ul class="chips"><li>Python</li><li>SQL</li><li>PostgreSQL</li><li>Excel</li></ul></div>
+    <div><h3>Прототипы и схемы</h3><ul class="chips"><li>Figma</li><li>Miro</li><li>BPMN и UML, база</li></ul></div>
+    <p>Слежу за трендами цифровизации и встраиваю ИИ в работу: анализ данных, прототипы, вайбкодинг.</p>
+  </div></div>
+
+  <div class="s2"><h2>Что я принесу в команду</h2><div class="t ink gv">
+    <ul class="give"><li><b>Продукт</b><span>Нахожу боль клиента, ставлю гипотезы и собираю прототип</span></li><li><b>Аналитика</b><span>Проверяю решения цифрами: метрики, SQL, <span class="nb">A/B-⁠тесты</span>, матстатистика</span></li><li><b>Команда</b><span>Распределяю задачи с аналитическим подходом и довожу до защиты в срок</span></li><li><b>Коммуникабельность</b><span>Легко нахожу общий язык с командой и заказчиком, готова встроиться в любые процессы и проявлять лидерские качества</span></li><li><b>ИИ</b><span>Быстро внедряю новые инструменты, чтобы делать быстрее и точнее</span></li></ul>
+  </div></div>
+  <button class="nx" data-to="diplomas"><span><small>Дальше, шаг 4 из 5</small><b>Дипломы</b><em>Чем подтверждаю победы и курсы</em></span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></button>
+</section>
+
+<section class="view page" data-v="diplomas" hidden>
+  <p class="eb">Шаг 4 из 5</p><h1>Дипломы</h1>
+  <p class="lead">Подтверждают мои победы и курсы. Нажмите на любой, чтобы открыть его крупно.</p>
+  <div class="dp" id="dips"></div>
+  <p class="note">Это не все дипломы. Остальные пришлю по запросу в Telegram: <a href="https://t.me/liKostEl" target="_blank" rel="noopener">@liKostEl</a></p>
+  <button class="nx" data-to="contacts"><span><small>Дальше, шаг 5 из 5</small><b>Контакты</b><em>Telegram, телефон и почта</em></span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></button>
+</section>
+
+<section class="view page" data-v="contacts" hidden>
+  <p class="eb">Шаг 5 из 5</p><h1>Контакты</h1>
+  <div class="card ink ct-card"><p>Расскажу о любом кейсе, отвечу на вопросы и пришлю остальные дипломы.</p>
+      <a class="b red" href="https://t.me/liKostEl" target="_blank" rel="noopener">Написать в Telegram<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
+      <ul class="ct"><li><span><small>Telegram</small><b id="d-tg">@liKostEl</b></span><button class="b dark" data-copy="d-tg">Копировать</button></li><li><span><small>Телефон</small><b id="d-phone">+7 (926) 372-44-31</b></span><button class="b dark" data-copy="d-phone">Копировать</button></li><li><span><small>Почта</small><b id="d-mail">kelizaveta1212<wbr>@gmail.com</b></span><button class="b dark" data-copy="d-mail">Копировать</button></li></ul></div>
+  <div class="s2"><h2>Главное обо мне</h2><div class="bento sum">
+    <div class="t c1"><strong>Победитель</strong><p>ДПО <span class="nb">Альфа-⁠Банка</span></p></div>
+    <div class="t c2"><strong>3 место</strong><p>Кейс-школа <span class="nb">«Альфа-⁠Будущее»</span></p></div>
+    <div class="t c3"><strong>Внедрение</strong><p>«Твой ход» в Пространстве экспериментов СберОбразования</p></div>
+    <div class="t ink"><strong>55+</strong><p>клиентов веду каждый день в <span class="nb">онлайн-школе</span></p></div>
+  </div></div>
+</section>
+</main>
+
+<nav class="tab" aria-label="Разделы">
+  <button data-to="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Главная</button>
+  <button data-to="about" data-n="1"><i>1</i>Обо мне</button>
+  <button data-to="cases" data-n="2"><i>2</i>Кейсы</button>
+  <button data-to="skills" data-n="3"><i>3</i>Навыки</button>
+  <button data-to="diplomas" data-n="4"><i>4</i>Дипломы</button>
+  <button data-to="contacts" data-n="5"><i>5</i>Контакты</button>
+</nav>
+
+<div class="dv" id="dv" hidden role="dialog" aria-modal="true" aria-labelledby="dvT">
+  <div class="dv-h"><div><b id="dvT"></b><small>Нажмите, чтобы приблизить</small></div><button class="b red" id="dvx">Закрыть</button></div>
+  <div class="dv-b" id="dvB"></div>
+</div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Фото">
+  <img id="lbi" alt=""><button class="x" id="lbx" aria-label="Закрыть">×</button><button class="p" id="lbp" aria-label="Предыдущее фото">‹</button><button class="n" id="lbn" aria-label="Следующее фото">›</button>
+</div>
+
+<script>
+(function(){
+/* number of pages in every deck: docs/<name>/p-01.jpg …, one-page files are p-1.jpg */
+const DOCS={alfa_sol:48,alfa_task:25,tvoy2:43,b2b:67,tbank_sol:28,neuro_sol:13,hack_task:16,tracker2:7,tracker:24,phygital:18,vksi:21,technopolis:15,avito:13,dip_sber:1,dip_dpo:1,dip_alfa3:1,dip_onl:1,dip_pm:1,dip_hack:1,dip_mir:1,dip_cup:1,dip_python:1,dip_olymp:1};
+
+/* conditions that are shown as text, word for word from the organisers' slide */
+const SHEET={sber_task:['«ИИ-навигатор: как искусственный интеллект может сделать выбор профессии более осознанным?»',
+['Проблема','Школьники стоят перед выбором будущей профессии, но часто ориентируются на стереотипы, советы родителей или случайные тренды'],
+['Задача','Разработать концепцию цифрового ИИ-инструмента, который помогает школьнику построить осознанную образовательную и карьерную траекторию'],
+['Возможные решения',['ИИ-ассистент с диалоговым интерфейсом','Интерактивная карта навыков и профессий','Система обратной связи от рынка труда']]]};
+
+const CASES=[
+{id:'b2b',tag:'B2B+ для Альфа-Банка',name:'B2B+',line:'Безопасная оптовая сделка: банк держит деньги, пока покупатель не принял товар.',who:'Альфа-Банк',res:'Победитель ДПО',main:1,win:1,badge:'Победитель ДПО',bank:'Альфа-Банк',title:'B2B+: безопасная оптовая сделка внутри Альфы',
+ sum:'Банк держит деньги до приёмки товара: покупатель не платит 100% вперёд, а продавец уверен в оплате.',
+ facts:[['Где','ДПО «Навыки продакт-менеджера», Альфа-Будущее × Финуниверситет'],['Моя роль','Личный проект: исследование, прототип, юнит-экономика и финмодель'],['Результат','Победитель ДПО Альфа-Банка']],
+ nums:[['16,9','LTV / CAC: 59 200 ₽ против 3 500 ₽'],['2,2 года','окупаемость, 457 млн ₽ прибыли за 5 лет'],['26 + 13','оптовиков опросила и интервью провела']],
+ task:'В опте стороны не доверяют друг другу. 15 из 15 оптовиков берут 100% предоплату, 0 из 26 дают отсрочку, а 9 из 26 предлагают нал или карту.',
+ done:['Модуль внутри «Бизнеса для бизнеса»: ИИ подбирает топ-3 надёжных продавцов','Банк проверяет обе стороны, держит деньги до приёмки и помогает решить спор','XP-уровни: чем больше оборот безопасных сделок, тем лучше условия','Пилот в Москве с апреля по июнь 2027: 300 оптовиков и 5 000 покупателей, решение по 4 метрикам. Запрос — 25 млн ₽'],
+ video:'docs/b2b/ad.mp4',poster:'docs/b2b/p-01.jpg',deck:'b2b',links:[['Прототип','https://b2b-plus-prototype.vercel.app']]},
+{id:'alfa',tag:'Персонализация для Альфа-Банка',name:'Персонализация для СКБ',line:'Банк знает, что предложить бизнесу. Мы добавили, когда и кому.',who:'Альфа-Банк',res:'3 место',main:1,win:1,badge:'3 место',bank:'Альфа-Банк',title:'Персонализация коммуникаций для клиентов СКБ',
+ sum:'Банк знает, что предложить бизнесу. Мы добавили, когда и кому.',
+ facts:[['Где','Кейс-школа «Альфа-Будущее», 2026'],['Моя роль','Продакт проекта: координировала задачи команды'],['Результат','Призёры, 3 место']],
+ nums:[['80,1%','нужный продукт стоит первым, у модели банка 76,1%'],['0,84','ROC-AUC в среднем по 5 продуктам, было 0,76'],['9 мес.','пилот и два A/B-теста']],
+ task:'Блок среднего и крупного бизнеса (СКБ) подбирает продукт компании с помощью ML-оптимизатора, но он слабо учитывает её специфику. Нужно доработать его и цифровой путь, не строя систему с нуля.',
+ done:['Новые признаки: контрагенты, группа компаний и платежи. Модели LightGBM и CatBoost','Окно контакта: пишем после сигнала, календарного или реактивного','Роль и право подписи решают, какой текст, кнопку и канал увидит человек','Кликабельный прототип Альфа-Бизнес для финдиректора и бухгалтера'],
+ deck:'alfa_sol',cond:'alfa_task',links:[['Прототип','https://alfa-boss-prototype.vercel.app/']]},
+{id:'sber',tag:'«Твой ход» для СберОбразования',name:'«Твой ход»',line:'ИИ-профориентация для семьи: ребёнок пробует профессии, родитель видит рост.',who:'СберОбразование',res:'Внедрение',main:1,win:1,badge:'Внедрение',bank:'Сбер',title:'«Твой ход»: ИИ-профориентация для семьи',
+ sum:'Ребёнок выбирает профессию через пробы, а родитель видит рост и знает, как помочь.',
+ facts:[['Где','Хакатон СберОбразования и Школы 21 «ИИ для образования», 2026'],['Моя роль','Продуктовый лидер: продукт, исследование и сценарии'],['Команда','Разработчики из МГТУ им.\u00a0Баумана'],['Результат','Финалист хакатона. Продукт будет внедряться в Пространство экспериментов СберОбразования']],
+ nums:[['6 906','вопросов школьников разобрала для исследования'],['750','семей в пилоте, февраль–апрель 2027'],['≈ 6 ₽','в месяц на ученика за ИИ']],
+ task:'Школьники выбирают профессию по стереотипам, советам родителей и случайным трендам. Нужен ИИ-инструмент, который поможет построить осознанную траекторию.',
+ done:['Ребёнок 5–11 класса: свайпы вместо анкет, три суперсилы, афиша кружков, профпроб и олимпиад, свой План А и План Б','Родитель: свой кабинет только для просмотра. Рост, интересы и советы, без доступа к переписке','ИИ-наставница на GigaChat подсказывает вопросом, а не решает. Ответы опираются на учебники ФГОС (RAG)','Безопасность: имя и школа не уходят в ИИ, данные хранятся в России','Прототип работает без VPN и регистрации. Успех пилота оцениваем по 4 порогам в мае 2027'],
+ video:'docs/sber/skrinkast.mp4',poster:'docs/tvoy2/p-01.jpg',deck:'tvoy2',cond:'sber_task',links:[['Демо','https://tvoyhod-edu.online']]},
+{id:'tbank',name:'За сообщением клиента',line:'Подход для поддержки, после которого клиент не пишет второй раз',who:'Т-Банк',res:'',main:1,badge:'Командный кейс',bank:'Т-Банк',title:'За сообщением клиента',
+ sum:'Поддержка отвечает на то, что клиент имел в виду, и ему не приходится писать второй раз.',
+ facts:[['Где','Changellenge » Cup Moscow 2026'],['Моя роль','Продакт-аналитик'],['Команда','«Бигбоссы»']],
+ nums:[['8','принципов подхода «ПОДТЕКСТ»'],['18 → 3','свели 18 причин к трём корневым'],['≈15 млн ₽','в месяц даёт −1 п.п. повторных обращений, наш расчёт']],
+ task:'Предложить, как вести диалог специалисту поддержки: сравнить опыт компаний, найти, где клиент теряет доверие, дать рекомендации и посчитать пользу для бизнеса. Масштаб: 20 тысяч специалистов и 18 млн обращений в месяц.',
+ done:['Тест каждого ответа: «придётся ли клиенту писать ещё раз?»','Сценарий специалиста из 6 шагов','5 изменений процессов в 3 волнах'],
+ deck:'tbank_sol'},
+{id:'neuro',name:'«НейроКапитал»',line:'Кредитный кабинет предпринимателя',who:'Альфа-Банк',res:'',main:1,badge:'Хакатон',bank:'Альфа-Банк',title:'«НейроКапитал»: умный кредитный кабинет предпринимателя',
+ sum:'Предприниматель видит этап заявки и следующий шаг, а банк ведёт весь процесс в одном окне.',
+ facts:[['Где','Хакатон «Альфа-Будущее», 2026'],['Моя роль','Product / UX / бизнес-аналитик'],['Команда','5 человек']],
+ nums:[['412','предпринимателей в опросе'],['0,8 с','занимает автоматическая часть решения'],['175','автотестов']],
+ task:'Создать цифровой кредитный конвейер для малого и микробизнеса: от потребности в деньгах до результата по заявке.',
+ done:['Проблема: 55% тех, кто брал кредит, повторно вводили известные банку данные, 43% обращались в банк только ради статуса','Клиент: данные компании подставляются сами, трекер показывает этап и следующий шаг','Сотрудник банка: видит пограничные заявки и риски, предлагает другие условия или запрашивает данные','Данные синтетические, подписание и выдача кредита моделируются'],
+ deck:'neuro_sol',cond:'hack_task',links:[['GitHub','https://github.com/Brhysrk/Alfa-hackathon']]},
+{id:'tracker',name:'«Альфа-Трекер Подписок»',line:'Предупреждает о списании за сутки',who:'Альфа-Банк',res:'',main:1,badge:'Онлайн-практика',bank:'Альфа-Банк',title:'«Альфа-Трекер Подписок»',
+ sum:'Предупреждает о списании за сутки и замораживает платёж в один клик.',
+ facts:[['Где','Онлайн-практика Альфа-Банка «Управление продуктом», 2026'],['Моя роль','Личный проект: идея, исследование, прототип и метрики'],['Результат','Прошла путь от интервью до плана запуска']],
+ nums:[['31 из 35','нажали «Заблокировать списания» в прототипе, порог был 25%'],['×2','оба респондента тратили на подписки вдвое больше, чем думали'],['3 теста','юзабилити, каждый дал правку для новой версии']],
+ task:'Молодые специалисты оформляют пробные периоды, забывают их отменить и теряют деньги, а сервисы прячут кнопку отмены.',
+ done:['Исследование: 2 глубинных интервью и fake door-тест на 35 участниках','После теста убрала из MVP графики расходов, главной стала блокировка','Прототип в Figma: 4 экрана, от баннера на главной до календаря списаний','Метрики: сколько лишних списаний заблокировали клиенты, плюс воронка AARRR','План: A/B-тест на 2 000 клиентов, затем MVP и закрытая бета за 2,5 месяца'],
+ deck:'tracker2',more:['Ход исследования','Рабочие записи с практики: как выбирала идею, готовила интервью, проверяла три гипотезы и оценивала результат на каждом шаге.','tracker','Открыть черновик']},
+{id:'rag',name:'RAG-система',line:'Находит в данных ответ на вопрос',who:'Альфа-Банк',res:'',main:1,badge:'Хакатон',bank:'Альфа-Банк',title:'RAG-система для ответов на вопросы',
+ sum:'Система находит в данных нужную информацию и отвечает на вопрос.',
+ facts:[['Где','Хакатон «Альфа-Будущее», 2025'],['Результат','Команда решила кейс отборочного тура, диплом участника']],
+ task:'За неделю создать RAG-систему, которая ищет в предоставленных данных информацию для ответов на вопросы.',
+ deck:'dip_hack',deckT:'Посмотреть диплом'},
+{id:'phygital',name:'«Фиджитал-банк 2.0»',line:'Банк, кофейня и коворкинг в одном офисе',who:'Альфа-Банк',res:'',main:1,badge:'Командный кейс',bank:'Альфа-Банк',title:'«Фиджитал-банк 2.0»: офис нового формата',
+ sum:'Один офис объединяет банк, кофейню, коворкинг и сообщество.',
+ facts:[['Где','Кейс Альфа-Банка, октябрь 2025'],['Моя роль','Продакт-аналитик'],['Команда','«Альфа-Реды»']],
+ nums:[['NPS 90+','цель по лояльности'],['60+ мин','цель по времени в офисе'],['8–10','визитов в месяц, цель']],
+ task:'Придумать офис, который решает разные задачи клиентов: студентов, фрилансеров и предпринимателей.',
+ done:['Сравнили три офиса в Москве и выбрали Неглинную, 10: 319 м², 3–5 минут от метро','AI-консультанты, лекции экспертов и нетворкинг','Минимум 3 новых канала привлечения клиентов'],
+ deck:'phygital'},
+{id:'vksi',name:'Агрегатор энерго\u00adэффективности',line:'Склады и здания вместе снижают нагрузку в часы пик',who:'Конкурс ЦСР',res:'финалисты',win:1,badge:'Финалисты',bank:'Конкурс ЦСР',title:'Агрегатор энергоэффективности для Дальнего Востока',
+ sum:'Склады и здания вместе снижают нагрузку в часы пик, и новые станции строить не нужно.',
+ facts:[['Где','Всероссийский конкурс студенческих инициатив, ЦСР'],['Моя роль','Технический лидер, аналитик и бизнес-разработчик'],['Команда','Beyond Borders: Веревкин Артемий, Меджлумян Софи, Костюхина Елизавета'],['Результат','Финалисты']],
+ nums:[['24,8 МВт','снижения пика к 2030 году'],['26,6%','IRR, NPV 68 млн ₽'],['5,3 года','окупаемость']],
+ task:'Снизить пики потребления на юге Дальнего Востока и продать рынку это снижение, не строя новых станций.',
+ done:['62 объекта к 2030 году: холодильные склады и коммерческие здания. Пилот на 12 объектах в 2027 году','Клиент ничего не вкладывает: оборудование ставим по энергосервисному договору, выгода потребителей 603 млн ₽ за 2027–2034 годы','Минус 17,6 тыс. т CO₂-экв. в год с 2031 года и 221 млн кВт·ч экономии за 2027–2034 годы','Финансирование: гранты ФСИ 23 млн ₽, инвестор 90,4 млн ₽ за 49%, банк 141 млн ₽'],
+ deck:'vksi'},
+{id:'techno',name:'ESG-контроль',line:'Показатели 120 компаний в реальном времени',who:'Технополис Москва',res:'призёры',win:1,badge:'Призёры',bank:'Технополис Москва',title:'ESG-контроль для «Технополиса Москва»',
+ sum:'Система следит за ESG-показателями 120 компаний в реальном времени.',
+ facts:[['Где','Кейс-чемпионат MIR 2025'],['Моя роль','Продакт-аналитик'],['Команда','«Яндексоиды»'],['Результат','Призёры']],
+ nums:[['98%','точность данных'],['−15%','OPEX на ресурсы'],['5 мин','реакция на риски']],
+ task:'Собрать и проверить ESG-метрики компаний-резидентов особой экономической зоны.',
+ done:['Кому полезно: резидентам, инвесторам, государству и сотрудникам','Бизнес-модель и финансовая модель проекта','Рост NPS на 30+'],
+ deck:'technopolis'},
+{id:'avito',name:'«Авито.Лента»',line:'Лента коротких видео, где сразу можно купить',who:'Авито',res:'топ-25%',win:1,badge:'Топ-25%',bank:'Авито',title:'«Авито.Лента»: свяжи клиента и товар',
+ sum:'Лента коротких видео: посмотрел обзор, написал продавцу, купил.',
+ facts:[['Где','Changellenge » Cup Moscow 2025'],['Моя роль','Product / Team-lead'],['Команда','Director by Case+'],['Результат','Топ-25%, High Quality Award']],
+ nums:[['+12%','прирост MAU в модели'],['3','стратегии сравнили'],['Топ-25%','среди более чем 4 700 студентов']],
+ task:'Придумать новый продукт в экосистеме «Авито Реклама».',
+ done:['Лента связывает рекламодателей, инфлюенсеров и аудиторию','Бизнес-модель и финансовая модель продукта'],
+ deck:'avito'}];
+
+const DIPS=[
+['Победитель ДПО','«Навыки продакт-менеджера»','Альфа-Будущее × Финуниверситет, 2026. На фото сертификат об окончании','dip_dpo'],
+['Диплом, 3 место','Кейс-школа «Альфа-Будущего»','Альфа-Банк и Alfa Nova, 2026. Кейс блока СКБ','dip_alfa3'],
+['Диплом финалиста','Хакатон «ИИ для образования»','СберОбразование × Школа 21, 2026','dip_sber'],
+['Диплом призёра','VI кейс-чемпионат MIR','Трек «Юниорский», 2025. Устойчивое развитие и КСО','dip_mir'],
+['Диплом, топ-25%','High Quality Awards','Changellenge » Cup Moscow, 17.12.2025. Кейс Авито, более 4 700 студентов','dip_cup'],
+['Диплом участника','Хакатон «Альфа-Будущее»','Альфа-Банк, 15.12.2025. RAG-система за неделю','dip_hack'],
+['Сертификат','Онлайн-практика «Управление продуктом»','Альфа-Банк, 2026','dip_onl'],
+['Сертификат','Курс «Продуктовый менеджмент»','Альфа-Банк, 21.10.2026','dip_pm'],
+['Сертификат','«Поколение Python»','Stepik, 27.08.2026. Курс пройден на 100%','dip_python'],
+['Сертификат','Олимпиада по предпринима\u00adтельству','Кейс-тур I этапа, 30.01.2026. Допущена ко второму этапу','dip_olymp']];
+
+/* photos: id, caption, tile (1 wide, 2 shown in its own block), focus point */
+const PH=[['08','Питч продукта на сцене',0,'18% 50%'],['01','Выступление перед участниками',0,'30% 50%'],['09','Хакатон',1,'50% 40%'],['02','Команда на чемпионате в ВШЭ',0,'86% 50%'],['03','Команда на мероприятии',0,'52% 50%'],['04','Участники кейс-чемпионата',0,'74% 50%'],['06','Награждение призёров',0,'8% 40%'],['05','Changellenge Cup Moscow 2025',0,'50% 50%'],['07','Skolkovo',0,'50% 50%'],['n3','Защита B2B+ на ДПО Альфа-Банка',1,'12% 50%'],['n1','Защита кейса на «Альфа-Будущем»',1,'100% 40%'],['n2','Команда на кейс-чемпионате Института образования ВШЭ',1,'50% 50%'],['i1','Интервью в школе',2],['i2','Интервью в школе',2],['i3','Интервью в школе',2]];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* text is escaped; a word joiner keeps «ИИ-», «Альфа-», «A/B-» together with the next word */
+const SH=/(^|[\s(«])([вкосуияВКОСУИЯ]|на|по|за|до|от|из|не|но|со|во|об|для|На|По|За|До|От|Из|Не|Но|Для) (?=\S{1,10}(\s|$))/g,nb=s=>s.replace(SH,'$1$2\u00a0');
+const esc=s=>nb(nb(String(s))).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/(ИИ|Альфа|A\/B|топ|продакт|Продакт|ESG|ML|кейс|Фиджитал)-/g,'$1-\u2060').replace(/(\d) (?=\d{3})/g,'$1\u00a0').replace(/(\S)–(\S)/g,'$1\u2060–\u2060$2').replace(/ (₽|млн|мес\.|тыс\.|м²|—)/g,'\u00a0$1');
+const TICK='<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.6l4.6 4.6L17.2 5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const STAR='<svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M11 1.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L11 16.300l-5.700 3 1.100-6.300L1.800 8.500l6.400-.9z"/></svg>';
+const li=a=>a.map(x=>`<li>${TICK}<span>${esc(x)}</span></li>`).join('');
+$$('.li>li').forEach(e=>{e.innerHTML=TICK+'<span>'+e.innerHTML+'</span>';});
+$$('.star>li').forEach(e=>{e.innerHTML=STAR+'<span>'+e.innerHTML+'</span>';});
+const pages=d=>Array.from({length:DOCS[d]},(_,i)=>`docs/${d}/p-${DOCS[d]===1?'1':String(i+1).padStart(2,'0')}.jpg`);
+const slides=n=>n+(n%10===1&&n%100!==11?' слайд':n%10>1&&n%10<5&&(n%100<10||n%100>20)?' слайда':' слайдов');
+
+/* lists */
+const AR='<svg class="ar" aria-hidden="true"><use href="#ar"/></svg>';
+const ICON={tbank:'M4 5h16v11H10l-5 4v-4H4z',neuro:'M3 6h18v12H3zM3 10h18M7 14.5h4',tracker:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',rag:'M17.5 11a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM16 16l4.5 4.5',phygital:'M5 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M9 3v3M13 3v3',vksi:'M13 3 5 14h6l-1 7 8-11h-6z',techno:'M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8',avito:'M4 5h16v14H4zM10 9l5 3-5 3z'};
+/* main case: one clean picture, who and result in large type, then a name and one sentence */
+const poster=c=>`<span class="pz ${c.id}"><small>${esc(c.who)}</small><strong>${esc(c.res)}</strong><img src="img/hero/${c.id}.webp" alt=""></span>`;
+const card=c=>`<button class="cs" data-case="${c.id}">${poster(c)}<span class="cs-t"><span class="nm">${esc(c.name)}</span><span class="ds">${esc(c.line)}</span><span class="b ink">Смотреть кейс${AR}</span></span></button>`;
+const row=c=>`<button class="cr" data-case="${c.id}"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[c.id]}"/></svg></span><span class="cr-t"><small>${esc(c.who)}${c.res?`, <em>${esc(c.res)}</em>`:''}</small><b>${esc(c.name)}</b><span>${esc(c.line)}</span></span>${AR}</button>`;
+const MAIN=3;
+$('#homeCases').innerHTML=CASES.slice(0,MAIN).map(c=>`<button class="pz ${c.id}" data-case="${c.id}"><small>${esc(c.tag)}</small><strong>${esc(c.res)}</strong><span class="b white">Смотреть${AR}</span><img src="img/hero/${c.id}.webp" alt=""></button>`).join('');
+$('#listMain').innerHTML=CASES.slice(0,MAIN).map(card).join('');
+$('#listMore').innerHTML=CASES.slice(MAIN).filter(c=>c.main).map(row).join('');
+$('#listOther').innerHTML=CASES.filter(c=>!c.main).map(row).join('');
+$('#dips').innerHTML=DIPS.map(d=>`<button data-doc="${d[3]}" data-title="${esc(d[1])}"><span class="im"><img src="${pages(d[3])[0]}" alt="" loading="lazy"></span><span><em>${esc(d[0])}</em><b>${esc(d[1]).replace(/\u2060/g,'')}</b><small>${esc(d[2])}</small></span></button>`).join('');
+$('#photos').innerHTML=PH.map((p,i)=>p[2]===2?'':`<button class="${p[2]?'w':''}" data-ph="${i}" aria-label="Открыть фото: ${esc(p[1])}"><img src="img/${p[0]}.jpg" alt="" loading="lazy" style="object-position:${p[3]}"></button>`).join('');
+
+/* one case */
+const seen=new Set();
+function openCase(id){
+  const k=CASES.findIndex(c=>c.id===id),c=CASES[k];if(!c)return false;
+  if(k<MAIN)seen.add(id);
+  /* a main case leads to the main case that is not opened yet; when all of them are, the path goes on to the skills */
+  const nx=k<MAIN?[1,2].map(i=>CASES[(k+i)%MAIN]).find(x=>!seen.has(x.id)):CASES[k+1],last=!nx,n=DOCS[c.deck],main=c.deckT||'Листать '+slides(n),role=c.facts.find(f=>f[0]==='Моя роль'),extra=(c.links||[]).map(l=>`<a class="b soft" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')+(c.cond?`<button class="b soft" data-doc="${c.cond}" data-title="Условия кейса">Условия</button>`:'');
+  $('#caseOpen').innerHTML=`<p class="cp-n"><button class="back" data-back>← Все кейсы</button>${k<MAIN?`Кейс ${k+1} из ${MAIN}`:''}</p>
+  ${k<MAIN?poster(c):`<p class="lab"><b class="${c.win?'':'calm'}">${esc(c.badge)}</b>${esc(c.bank)}</p>`}<h1>${esc(c.title)}</h1><p class="lead">${esc(c.sum)}</p>
+  <div class="cp-g${k<MAIN?'':' dk'}"><div class="cp-l">
+    ${k<MAIN?'':`<button class="shot" data-doc="${c.deck}" data-title="${esc(c.title)}" aria-label="${main}"><img src="img/cov/${c.id}.jpg" alt="" width="960" height="540"></button>`}
+    ${c.nums?`<div class="card nums"><h2>В цифрах</h2>${c.nums.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}
+    <div class="card txt"><section class="tx"><h2>Задача</h2><p>${esc(c.task)}</p></section>${c.done?`<section class="tx"><h2>Решение</h2><ul class="li">${li(c.done)}</ul></section>`:''}${c.more?`<section class="tx"><h2>${c.more[0]}</h2><p>${esc(c.more[1])}</p><div class="btns"><button class="b soft" data-doc="${c.more[2]}" data-title="${c.more[0]}">${c.more[3]}</button></div></section>`:''}${c.video?`<section class="tx"><h2>Видео</h2><video src="${c.video}" poster="${c.poster}" controls playsinline preload="metadata"></video></section>`:''}</div>
+  </div><div class="cp-r">
+    ${role?`<div class="card role"><small>Моя роль</small><b>${esc(role[1])}</b></div>`:''}
+    <div class="card acts"><button class="b red" data-doc="${c.deck}" data-title="${esc(c.title)}">${main}${AR}</button>${extra?`<div class="ex">${extra}</div>`:''}</div>
+    <dl class="card facts">${c.facts.filter(f=>f!==role).map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+  </div></div>
+  ${last&&k<MAIN?'<p class="fin">Это были три главных кейса. Дальше навыки, которые помогли их решить.</p>':''}
+  ${last?`<button class="nx" data-to="skills"><span><small>Дальше, шаг 3 из 5</small><b>Навыки</b><em>Продукт, аналитика, команда и ИИ</em></span><i>${AR}</i></button>`:`<button class="nx" data-case="${nx.id}"><span><small>Следующий кейс${k<MAIN?`, ${CASES.indexOf(nx)+1} из ${MAIN}`:''}</small><b>${esc(nx.name)}</b><em>${esc(nx.line)}</em></span><i>${AR}</i></button>`}
+  <button class="b soft all" data-to="cases">${last&&k<MAIN?'Посмотреть другие кейсы':'Все кейсы'}</button>`;
+  $('#caseList').hidden=true;$('#caseOpen').hidden=false;return true;
+}
+function closeCase(){$('#caseOpen').hidden=true;$('#caseList').hidden=false;}
+
+/* pages: every page and case has its own address (#cases/alfa), so the phone's Back button works */
+const STEPS=['about','cases','skills','diplomas','contacts'],VIEWS=['home',...STEPS],pos={},done=new Set();let cur='home';
+try{history.scrollRestoration='manual';}catch(e){}
+const valid=h=>{const [v,id]=h.split('/');return VIEWS.includes(v)&&(!id||(v==='cases'&&CASES.some(c=>c.id===id)));};
+function show(h,y){
+  const [v,id]=h.split('/');cur=h;document.body.dataset.page=v;
+  $$('.view').forEach(e=>{e.hidden=e.dataset.v!==v;});
+  $$('[data-to]').forEach(b=>{const on=b.dataset.to===v;b.classList.toggle('on',on);if(b.closest('nav'))b.setAttribute('aria-current',on?'page':'false');});
+  /* the five steps: the open one is red, the ones already seen get a tick */
+  if(v!=='home')done.add(v);
+  $$('[data-n]').forEach(b=>{const n=+b.dataset.n,s=STEPS[n-1],ok=s!==v&&done.has(s),t=ok?TICK:String(n),i=b.querySelector('i');b.classList.toggle('ok',ok);b.classList.toggle('ln',n>1&&done.has(s)&&done.has(STEPS[n-2]));if(b.dataset.s!==String(ok)){b.dataset.s=ok;i.innerHTML=t;}if(b.dataset.to)b.setAttribute('aria-label',`Шаг ${n} из 5: ${b.lastChild.textContent}${ok?', просмотрено':''}`);});
+  if(id)openCase(id);else closeCase();
+  scrollTo(0,y||0);
+}
+function nav(h,y){if(h===cur){scrollTo(0,0);return;}pos[cur]=scrollY;try{history.pushState({},'','#'+h);}catch(e){}show(h,y);}
+
+/* decks */
+const dv=$('#dv'),dvB=$('#dvB'),lb=$('#lb');let back=null,layer=false;
+const opened=()=>!dv.hidden||!lb.hidden;
+function lay(){try{history.pushState({layer:1},'',location.href);layer=true;}catch(e){layer=false;}}
+function hide(){dv.hidden=true;lb.hidden=true;dvB.innerHTML='';document.body.style.overflow='';if(back&&back.isConnected)back.focus({preventScroll:true});}
+function close(){if(!opened())return;hide();if(layer){layer=false;skip=true;try{history.back();}catch(e){skip=false;}}}
+let skip=false;
+addEventListener('popstate',()=>{if(skip){skip=false;return;}if(opened()){layer=false;hide();return;}const h=decodeURIComponent(location.hash.slice(1));const t=valid(h)?h:'home';if(t!==cur){pos[cur]=scrollY;show(t,pos[t]);}});
+const sheet=s=>`<article class="sheet"><h2>${esc(s[0])}</h2>${s.slice(1).map(x=>`<section><h3>${esc(x[0])}</h3>${Array.isArray(x[1])?`<ul>${x[1].map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:`<p>${esc(x[1])}</p>`}</section>`).join('')}</article>`;
+function openDoc(d,title,from){back=from;$('#dvT').textContent=title;const txt=SHEET[d],ps=txt?[]:pages(d);$('#dvT').nextElementSibling.hidden=!!txt;
+  dvB.innerHTML=txt?sheet(txt):ps.map((p,i)=>`<figure><div class="pan"><img src="${p}" alt="${esc(title)}, ${i+1}" loading="${i<2?'eager':'lazy'}"></div>${ps.length>1?`<figcaption>${i+1} из ${ps.length}</figcaption>`:''}</figure>`).join('')+(ps.length>1?'<button class="b red" data-close>Закрыть и читать дальше</button>':'');
+  dv.hidden=false;document.body.style.overflow='hidden';dvB.scrollTop=0;$('#dvx').focus({preventScroll:true});lay();}
+$('#dvx').onclick=close;
+dvB.addEventListener('click',e=>{if(e.target.tagName!=='IMG')return;const im=e.target,f=im.closest('figure'),pan=im.parentNode,a=im.getBoundingClientRect(),fx=(e.clientX-a.left)/a.width,fy=(e.clientY-a.top)/a.height;
+  f.classList.toggle('z');const b=im.getBoundingClientRect(),r=pan.getBoundingClientRect();pan.scrollLeft=f.classList.contains('z')?b.width*fx-(e.clientX-r.left):0;dvB.scrollTop+=(b.top+b.height*fy)-e.clientY;});
+
+/* photos */
+let ph=0;const pic=()=>{const im=$('#lbi');im.src='img/'+PH[ph][0]+'.jpg';im.alt=PH[ph][1];};
+const step=d=>{ph=(ph+d+PH.length)%PH.length;pic();};
+$('#lbx').onclick=close;$('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-to],[data-case],[data-doc],[data-ph],[data-back],[data-copy],[data-close]');if(!b)return;const d=b.dataset;
+  if('close' in d)close();
+  else if(d.doc)openDoc(d.doc,d.title,b);
+  else if(d.case)nav('cases/'+d.case);
+  else if('back' in d)nav('cases',pos.cases);
+  else if(d.ph!==undefined){back=b;ph=+d.ph;pic();lb.hidden=false;document.body.style.overflow='hidden';$('#lbx').focus({preventScroll:true});lay();}
+  else if(d.copy){const t=document.getElementById(d.copy);try{await navigator.clipboard.writeText(t.textContent.trim());b.textContent='Скопировано';}catch(_){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Выделено';}setTimeout(()=>{b.textContent='Копировать';},1800);}
+  else if(d.to)nav(d.to);
+});
+document.addEventListener('keydown',e=>{if(!opened())return;const box=dv.hidden?lb:dv;
+  if(e.key==='Escape'){close();return;}
+  if(box===lb&&e.key==='ArrowRight')step(1);if(box===lb&&e.key==='ArrowLeft')step(-1);
+  if(e.key==='Tab'){const f=[...box.querySelectorAll('button')],a=f[0],z=f[f.length-1];if(!box.contains(document.activeElement)){e.preventDefault();a.focus();}else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+
+/* quiet motion with a meaning: dots count the clients, the curve shows the real effect */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('mo');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.35});$$('.big,.bell').forEach(e=>io.observe(e));}
+
+const h0=decodeURIComponent(location.hash.slice(1));show(valid(h0)&&h0?h0:'home');
+})();
+</script>
+</body>
+</html>
