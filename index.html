@@ -30,7 +30,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Golos Text","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+img,video{max-width:100%;display:block}
 h1,h2,h3,p,ul,dl,dd{margin:0}
 ul{padding:0;list-style:none}
 em,i{font-style:normal}
@@ -190,6 +190,19 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
 .tx p{font-size:19px;line-height:1.5;max-width:36em}
 .tx+.tx{margin-top:34px}
 .tx .btns{margin-top:18px}
+.vd{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#111113;transform:translateZ(0)}
+.vd button,.vd video,.vd img{display:block;width:100%;height:100%}
+.vd button,.vd video{position:absolute;inset:0}
+.vd button{padding:0;border:0;background:none;cursor:pointer}
+.vd img{object-fit:cover}
+.vd button:before{content:"";position:absolute;inset:0;background:rgba(17,17,19,.34)}
+.vd span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:11px;background:#fff;color:var(--ink);border-radius:99px;padding:13px 20px 13px 17px;font-size:17px;line-height:1.2;white-space:nowrap;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.vd span b{font-weight:700;font-variant-numeric:tabular-nums}
+.vd svg{width:17px;height:17px;flex:none;color:var(--red)}
+.vd button:active span{transform:translate(-50%,-50%) scale(.97)}
+.vd button:focus-visible{outline-offset:-5px}
+.vd-e{position:absolute;inset:0;display:grid;place-content:center;padding:20px;text-align:center;color:#fff;font-size:18px}
+.vd-e a{color:#fff;text-decoration:underline}
 .cp .nx{margin-top:12px}
 .fin{margin:34px 2px 0;font-size:20px;line-height:1.4;font-weight:600}
 .fin+.nx{margin-top:16px}
@@ -317,7 +330,13 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
 .dp b{display:block;font-size:17px;line-height:1.22;letter-spacing:-.015em}
 .dp small{display:block;font-size:15px;line-height:1.36;color:var(--mute);margin-top:5px}
 .ct-card>p{font-size:18px;line-height:1.42;color:#ECECEF}
-.ct-card>.b{margin-top:20px;min-height:64px;font-size:19px}
+.wrs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.wrs .b{flex:1 1 120px;min-height:58px}
+.wrs .b.red{flex-basis:100%;min-height:64px;font-size:19px}
+.wrs .b.dark{padding:10px 12px;font-size:17px}
+/* a phone call makes sense on a phone */
+@media (hover:hover) and (pointer:fine){.wrs .call{display:none}}
+[hidden]{display:none!important}
 .ct{display:grid;margin-top:20px}
 .ct li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #36363B}
 .ct li:last-child{padding-bottom:0}
@@ -378,7 +397,6 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
   .give{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
   .t.g{grid-template-columns:repeat(3,minmax(0,1fr))}.t.g p{grid-column:1/-1}
   .tt .b{width:auto;min-width:240px}
-  .ct-card>.b{display:inline-flex;min-width:320px}
 }
 @media (min-width:980px){
   :root{--tab:0px;--side:24px;--r:32px}
@@ -484,7 +502,7 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
   .tt{align-items:flex-start;padding:0 48px}
   .ct-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;align-items:start}
   .ct-card>p{font-size:25px;line-height:1.36}
-  .ct-card>.b{grid-column:1;justify-self:start;margin-top:28px;padding:12px 32px}
+  .wrs{grid-column:1;margin-top:28px;max-width:380px}
   .ct{grid-column:2;grid-row:1/span 2;margin:0}.ct li:first-child{border:0;padding-top:0}
   .ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,22vw,270px);gap:18px;margin:18px 0 0;padding:0;overflow:visible}
   .ph button:nth-child(n+8){display:none}
@@ -537,7 +555,7 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
 <header class="top"><div>
   <button class="me" data-to="home" aria-label="На главную"><img src="img/ava.jpg" alt="" width="240" height="240"><b>Елизавета Костюхина</b></button>
   <nav class="nav" aria-label="Разделы"><button data-to="home">Главная</button><button data-to="about" data-n="1"><i>1</i>Обо мне</button><button data-to="cases" data-n="2"><i>2</i>Кейсы</button><button data-to="skills" data-n="3"><i>3</i>Навыки</button><button data-to="diplomas" data-n="4"><i>4</i>Дипломы</button><button data-to="contacts" data-n="5"><i>5</i>Контакты</button></nav>
-  <a class="b ink wr" href="https://t.me/liKostEl" target="_blank" rel="noopener">Написать</a>
+  <button class="b ink wr" data-to="contacts">Написать</button>
 </div></header>
 
 <main>
@@ -576,8 +594,8 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
 
   <section class="go" id="write"><h2 data-n="5"><i>5</i>Напишите мне</h2>
     <div class="card ink ct-card"><p>Расскажу о любом кейсе, отвечу на вопросы и пришлю остальные дипломы.</p>
-      <a class="b red" href="https://t.me/liKostEl" target="_blank" rel="noopener">Написать в Telegram<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
-      <ul class="ct"><li><span><small>Telegram</small><b id="c-tg">@liKostEl</b></span><button class="b dark" data-copy="c-tg">Копировать</button></li><li><span><small>Телефон</small><b id="c-phone">+7 (926) 372-44-31</b></span><button class="b dark" data-copy="c-phone">Копировать</button></li><li><span><small>Почта</small><b id="c-mail">kelizaveta1212<wbr>@gmail.com</b></span><button class="b dark" data-copy="c-mail">Копировать</button></li></ul></div></section>
+      <div class="wrs"><a class="b red" href="mailto:kelizaveta1212@gmail.com">Написать на почту<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a><a class="b dark call" href="tel:+79263724431">Позвонить</a><a class="b dark" href="https://t.me/liKostEl" data-net hidden target="_blank" rel="noopener">Telegram</a></div>
+      <ul class="ct"><li><span><small>Почта</small><b id="c-mail">kelizaveta1212<wbr>@gmail.com</b></span><button class="b dark" data-copy="c-mail">Копировать</button></li><li><span><small>Телефон</small><b id="c-phone">+7 (926) 372-44-31</b></span><button class="b dark" data-copy="c-phone">Копировать</button></li><li><span><small>Telegram</small><b id="c-tg">@liKostEl</b></span><button class="b dark" data-copy="c-tg">Копировать</button></li></ul></div></section>
 </section>
 
 <section class="view page" data-v="cases" hidden>
@@ -691,15 +709,15 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
   <p class="eb">Шаг 4 из 5</p><h1>Дипломы</h1>
   <p class="lead">Подтверждают мои победы и курсы. Нажмите на любой, чтобы открыть его крупно.</p>
   <div class="dp" id="dips"></div>
-  <p class="note">Это не все дипломы. Остальные пришлю по запросу в Telegram: <a href="https://t.me/liKostEl" target="_blank" rel="noopener">@liKostEl</a></p>
-  <button class="nx" data-to="contacts"><span><small>Дальше, шаг 5 из 5</small><b>Контакты</b><em>Telegram, телефон и почта</em></span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></button>
+  <p class="note">Это не все дипломы. Остальные пришлю по запросу: <a href="mailto:kelizaveta1212@gmail.com">kelizaveta1212@gmail.com</a></p>
+  <button class="nx" data-to="contacts"><span><small>Дальше, шаг 5 из 5</small><b>Контакты</b><em>Почта, телефон и Telegram</em></span><i><svg class="ar" aria-hidden="true"><use href="#ar"/></svg></i></button>
 </section>
 
 <section class="view page" data-v="contacts" hidden>
   <p class="eb">Шаг 5 из 5</p><h1>Контакты</h1>
   <div class="card ink ct-card"><p>Расскажу о любом кейсе, отвечу на вопросы и пришлю остальные дипломы.</p>
-      <a class="b red" href="https://t.me/liKostEl" target="_blank" rel="noopener">Написать в Telegram<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a>
-      <ul class="ct"><li><span><small>Telegram</small><b id="d-tg">@liKostEl</b></span><button class="b dark" data-copy="d-tg">Копировать</button></li><li><span><small>Телефон</small><b id="d-phone">+7 (926) 372-44-31</b></span><button class="b dark" data-copy="d-phone">Копировать</button></li><li><span><small>Почта</small><b id="d-mail">kelizaveta1212<wbr>@gmail.com</b></span><button class="b dark" data-copy="d-mail">Копировать</button></li></ul></div>
+      <div class="wrs"><a class="b red" href="mailto:kelizaveta1212@gmail.com">Написать на почту<svg class="ar" aria-hidden="true"><use href="#ar"/></svg></a><a class="b dark call" href="tel:+79263724431">Позвонить</a><a class="b dark" href="https://t.me/liKostEl" data-net hidden target="_blank" rel="noopener">Telegram</a></div>
+      <ul class="ct"><li><span><small>Почта</small><b id="d-mail">kelizaveta1212<wbr>@gmail.com</b></span><button class="b dark" data-copy="d-mail">Копировать</button></li><li><span><small>Телефон</small><b id="d-phone">+7 (926) 372-44-31</b></span><button class="b dark" data-copy="d-phone">Копировать</button></li><li><span><small>Telegram</small><b id="d-tg">@liKostEl</b></span><button class="b dark" data-copy="d-tg">Копировать</button></li></ul></div>
   <div class="s2"><h2>Главное обо мне</h2><div class="bento sum">
     <div class="t c1"><strong>Победитель</strong><p>ДПО <span class="nb">Альфа-⁠Банка</span></p></div>
     <div class="t c2"><strong>3 место</strong><p>Кейс-школа <span class="nb">«Альфа-⁠Будущее»</span></p></div>
@@ -744,7 +762,7 @@ const CASES=[
  nums:[['16,9','LTV / CAC: 59 200 ₽ против 3 500 ₽'],['2,2 года','окупаемость, 457 млн ₽ прибыли за 5 лет'],['26 + 13','оптовиков опросила и интервью провела']],
  task:'В опте стороны не доверяют друг другу. 15 из 15 оптовиков берут 100% предоплату, 0 из 26 дают отсрочку, а 9 из 26 предлагают нал или карту.',
  done:['Модуль внутри «Бизнеса для бизнеса»: ИИ подбирает топ-3 надёжных продавцов','Банк проверяет обе стороны, держит деньги до приёмки и помогает решить спор','XP-уровни: чем больше оборот безопасных сделок, тем лучше условия','Пилот в Москве с апреля по июнь 2027: 300 оптовиков и 5 000 покупателей, решение по 4 метрикам. Запрос — 25 млн ₽'],
- deck:'b2b',links:[['Прототип','proto/b2b/index.html']]},
+ video:'docs/b2b/ad.mp4',vt:'45 секунд',poster:'docs/b2b/p-01.jpg',deck:'b2b',links:[['Прототип','proto/b2b/index.html']]},
 {id:'alfa',tag:'Персонализация для Альфа-Банка',name:'Персонализация для СКБ',line:'Банк знает, что предложить бизнесу. Мы добавили, когда и кому.',who:'Альфа-Банк',res:'3 место',main:1,win:1,badge:'3 место',bank:'Альфа-Банк',title:'Персонализация коммуникаций для клиентов СКБ',
  sum:'Банк знает, что предложить бизнесу. Мы добавили, когда и кому.',
  facts:[['Где','Кейс-школа «Альфа-Будущее», 2026'],['Моя роль','Продакт проекта: координировала задачи команды'],['Результат','Призёры, 3 место']],
@@ -758,7 +776,7 @@ const CASES=[
  nums:[['6 906','вопросов школьников разобрала для исследования'],['750','семей в пилоте, февраль–апрель 2027'],['≈ 6 ₽','в месяц на ученика за ИИ']],
  task:'Школьники выбирают профессию по стереотипам, советам родителей и случайным трендам. Нужен ИИ-инструмент, который поможет построить осознанную траекторию.',
  done:['Ребёнок 5–11 класса: свайпы вместо анкет, три суперсилы, афиша кружков, профпроб и олимпиад, свой План А и План Б','Родитель: свой кабинет только для просмотра. Рост, интересы и советы, без доступа к переписке','ИИ-наставница на GigaChat подсказывает вопросом, а не решает. Ответы опираются на учебники ФГОС (RAG)','Безопасность: имя и школа не уходят в ИИ, данные хранятся в России','Прототип работает без VPN и регистрации. Успех пилота оцениваем по 4 порогам в мае 2027'],
- deck:'tvoy2',cond:'sber_task',links:[['Демо','https://tvoyhod-edu.online']]},
+ video:'docs/sber/skrinkast.mp4',vt:'1,5 минуты',poster:'docs/tvoy2/p-01.jpg',deck:'tvoy2',cond:'sber_task',links:[['Демо','https://tvoyhod-edu.online']]},
 {id:'tbank',name:'За сообщением клиента',line:'Подход для поддержки, после которого клиент не пишет второй раз',who:'Т-Банк',res:'',main:1,badge:'Командный кейс',bank:'Т-Банк',title:'За сообщением клиента',
  sum:'Поддержка отвечает на то, что клиент имел в виду, и ему не приходится писать второй раз.',
  facts:[['Где','Changellenge » Cup Moscow 2026'],['Моя роль','Продакт-аналитик'],['Команда','«Бигбоссы»']],
@@ -856,19 +874,65 @@ $('#listOther').innerHTML=CASES.filter(c=>!c.main).map(row).join('');
 $('#dips').innerHTML=DIPS.map(d=>`<button data-doc="${d[3]}" data-title="${esc(d[1])}"><span class="im"><img src="${pages(d[3])[0]}" alt="" loading="lazy"></span><span><em>${esc(d[0])}</em><b>${esc(d[1]).replace(/\u2060/g,'')}</b><small>${esc(d[2])}</small></span></button>`).join('');
 $('#photos').innerHTML=PH.map((p,i)=>p[2]===2?'':`<button class="${p[2]?'w':''}" data-ph="${i}" aria-label="Открыть фото: ${esc(p[1])}"><img src="img/${p[0]}.jpg" alt="" loading="lazy" style="object-position:${p[3]}"></button>`).join('');
 
+/* links to other sites: some hosts and Telegram do not open in Russia without a VPN, so such a link
+   is shown only when the page has checked that the site answers this very visitor */
+const net={};
+const reach=u=>net[u]||(net[u]=fetch(u,{mode:'no-cors',cache:'no-store',referrerPolicy:'no-referrer'}).then(()=>true,()=>false));
+const alive=()=>$$('[data-net]').forEach(a=>reach(a.href).then(ok=>{a.hidden=!ok;}));
+CASES.forEach(c=>(c.links||[]).forEach(l=>{if(/^https?:/.test(l[1]))reach(l[1]);}));
+
+/* video. An iPhone plays an mp4 only from a server that can send it in pieces, and a free host may not do that.
+   So there are three ways, one after another: Apple's own format (short pieces), the film put together
+   from small parts by the page itself, and the plain file */
+const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8c0 .8.9 1.3 1.6.9l11.3-7.4c.6-.4.6-1.3 0-1.7L6.6 1.7C5.9 1.3 5 1.8 5 2.6z" fill="currentColor"/></svg>';
+const FILMS={'docs/b2b/ad.mp4':[13,3809542],'docs/sber/skrinkast.mp4':[10,2804720]},film={},HLS='application/vnd.apple.mpegurl';
+const apple=/^Apple/.test(navigator.vendor)&&!!document.createElement('video').canPlayType(HLS);
+const bytes=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.arrayBuffer();};
+const reel=(p,size)=>{if(p.reduce((s,b)=>s+b.byteLength,0)!==size)throw 0;return URL.createObjectURL(new Blob(p,{type:'video/mp4'}));};
+function load(u){
+  if(film[u])return film[u];
+  const [n,size]=FILMS[u],f=film[u]={k:0,n,tell:null};
+  f.url=Promise.all(Array.from({length:n},(_,i)=>bytes(u.replace('.mp4','/')+String(i).padStart(2,'0')+'.bin').then(b=>{f.k++;if(f.tell)f.tell();return b;}))).then(p=>reel(p,size))
+    .catch(()=>bytes(u).then(b=>reel([b],size))).catch(()=>{delete film[u];return '';});
+  return f;
+}
+/* the parts start loading when the film is close to the screen; Apple devices do not need them in advance */
+function soon(){const b=$('[data-video]');if(!b||apple||!('IntersectionObserver' in window)||(navigator.connection&&navigator.connection.saveData))return;
+  const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load(b.dataset.video);}},{rootMargin:'700px 0px'});o.observe(b);}
+/* true: the film is really playing or waits for the player's own button; false: this way does not work here.
+   The type goes with the address, so the player does not depend on how the host labels the file */
+const start=(v,src,type)=>new Promise(ok=>{let n=0;const o=document.createElement('source'),end=r=>{clearInterval(w);v.onloadeddata=v.ontimeupdate=v.onerror=o.onerror=null;ok(r);},
+  w=setInterval(()=>{n++;if(n>=15&&v.readyState<1)end(false);else if(n>=45)end(v.readyState>1);},1000);
+  v.ontimeupdate=()=>{if(v.currentTime>.05)end(true);};v.onloadeddata=()=>setTimeout(()=>{if(!v.error)end(true);},1500);v.onerror=o.onerror=()=>end(false);
+  v.removeAttribute('src');v.replaceChildren();if(type){o.src=src;o.type=type;v.append(o);v.load();}else v.src=src;
+  v.play().catch(e=>{if(e.name==='NotAllowedError')end(true);});});
+async function watch(b){
+  if(b.dataset.on)return;b.dataset.on=1;
+  const box=b.parentNode,u=b.dataset.video,t=b.querySelector('b'),v=document.createElement('video'),gone=()=>!b.isConnected||$('#caseOpen').hidden;
+  v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.load();box.prepend(v); /* load() inside the tap: the film may start with sound after a wait */
+  t.textContent='Загружаю…';
+  let ok=apple&&await start(v,u.replace('.mp4','/index.m3u8'),HLS);
+  if(!ok&&!gone()){const f=load(u);f.tell=()=>{t.textContent='Загружаю '+Math.round(100*f.k/f.n)+'%';};if(f.k<f.n)f.tell();const s=await f.url;f.tell=null;ok=!!s&&!gone()&&await start(v,s);}
+  if(!ok&&!gone())ok=await start(v,u);
+  if(gone()){v.pause();if(b.isConnected){v.remove();delete b.dataset.on;t.textContent='Смотреть';}return;}
+  if(ok){b.remove();v.focus({preventScroll:true});}
+  else box.innerHTML=`<p class="vd-e">Видео не открылось. <a href="${u}" target="_blank" rel="noopener">Открыть файл</a></p>`;
+}
+const hush=()=>$$('video').forEach(v=>v.pause());
+
 /* one case */
 const seen=new Set();
 function openCase(id){
   const k=CASES.findIndex(c=>c.id===id),c=CASES[k];if(!c)return false;
   if(k<MAIN)seen.add(id);
   /* a main case leads to the main case that is not opened yet; when all of them are, the path goes on to the skills */
-  const nx=k<MAIN?[1,2].map(i=>CASES[(k+i)%MAIN]).find(x=>!seen.has(x.id)):CASES[k+1],last=!nx,n=DOCS[c.deck],main=c.deckT||'Листать '+slides(n),role=c.facts.find(f=>f[0]==='Моя роль'),extra=(c.links||[]).map(l=>`<a class="b soft" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')+(c.cond?`<button class="b soft" data-doc="${c.cond}" data-title="Условия кейса">Условия</button>`:'');
+  const nx=k<MAIN?[1,2].map(i=>CASES[(k+i)%MAIN]).find(x=>!seen.has(x.id)):CASES[k+1],last=!nx,n=DOCS[c.deck],main=c.deckT||'Листать '+slides(n),role=c.facts.find(f=>f[0]==='Моя роль'),extra=(c.links||[]).map(l=>`<a class="b soft" href="${l[1]}"${/^https?:/.test(l[1])?' data-net hidden':''} target="_blank" rel="noopener">${l[0]}</a>`).join('')+(c.cond?`<button class="b soft" data-doc="${c.cond}" data-title="Условия кейса">Условия</button>`:'');
   $('#caseOpen').innerHTML=`<p class="cp-n"><button class="back" data-back>← Все кейсы</button>${k<MAIN?`Кейс ${k+1} из ${MAIN}`:''}</p>
   ${k<MAIN?poster(c):`<p class="lab"><b class="${c.win?'':'calm'}">${esc(c.badge)}</b>${esc(c.bank)}</p>`}<h1>${esc(c.title)}</h1><p class="lead">${esc(c.sum)}</p>
   <div class="cp-g${k<MAIN?'':' dk'}"><div class="cp-l">
     ${k<MAIN?'':`<button class="shot" data-doc="${c.deck}" data-title="${esc(c.title)}" aria-label="${main}"><img src="img/cov/${c.id}.jpg" alt="" width="960" height="540"></button>`}
     ${c.nums?`<div class="card nums"><h2>В цифрах</h2>${c.nums.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}
-    <div class="card txt"><section class="tx"><h2>Задача</h2><p>${esc(c.task)}</p></section>${c.done?`<section class="tx"><h2>Решение</h2><ul class="li">${li(c.done)}</ul></section>`:''}${c.more?`<section class="tx"><h2>${c.more[0]}</h2><p>${esc(c.more[1])}</p><div class="btns"><button class="b soft" data-doc="${c.more[2]}" data-title="${c.more[0]}">${c.more[3]}</button></div></section>`:''}</div>
+    <div class="card txt"><section class="tx"><h2>Задача</h2><p>${esc(c.task)}</p></section>${c.done?`<section class="tx"><h2>Решение</h2><ul class="li">${li(c.done)}</ul></section>`:''}${c.more?`<section class="tx"><h2>${c.more[0]}</h2><p>${esc(c.more[1])}</p><div class="btns"><button class="b soft" data-doc="${c.more[2]}" data-title="${c.more[0]}">${c.more[3]}</button></div></section>`:''}${c.video?`<section class="tx"><h2>Видео</h2><div class="vd"><button data-video="${c.video}"><img src="${c.poster}" alt=""><span>${PLAY}<b>Смотреть, ${c.vt}</b></span></button></div></section>`:''}</div>
   </div><div class="cp-r">
     ${role?`<div class="card role"><small>Моя роль</small><b>${esc(role[1])}</b></div>`:''}
     <div class="card acts"><button class="b red" data-doc="${c.deck}" data-title="${esc(c.title)}">${main}${AR}</button>${extra?`<div class="ex">${extra}</div>`:''}</div>
@@ -877,9 +941,9 @@ function openCase(id){
   ${last&&k<MAIN?'<p class="fin">Это были три главных кейса. Дальше навыки, которые помогли их решить.</p>':''}
   ${last?`<button class="nx" data-to="skills"><span><small>Дальше, шаг 3 из 5</small><b>Навыки</b><em>Продукт, аналитика, команда и ИИ</em></span><i>${AR}</i></button>`:`<button class="nx" data-case="${nx.id}"><span><small>Следующий кейс${k<MAIN?`, ${CASES.indexOf(nx)+1} из ${MAIN}`:''}</small><b>${esc(nx.name)}</b><em>${esc(nx.line)}</em></span><i>${AR}</i></button>`}
   <button class="b soft all" data-to="cases">${last&&k<MAIN?'Посмотреть другие кейсы':'Все кейсы'}</button>`;
-  $('#caseList').hidden=true;$('#caseOpen').hidden=false;return true;
+  $('#caseList').hidden=true;$('#caseOpen').hidden=false;soon();alive();return true;
 }
-function closeCase(){$('#caseOpen').hidden=true;$('#caseList').hidden=false;}
+function closeCase(){hush();$('#caseOpen').hidden=true;$('#caseList').hidden=false;}
 
 /* pages: every page and case has its own address (#cases/alfa), so the phone's Back button works */
 const STEPS=['about','cases','skills','diplomas','contacts'],VIEWS=['home',...STEPS],pos={},done=new Set();let cur='home';
@@ -920,8 +984,9 @@ $('#lbx').onclick=close;$('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>ste
 lb.addEventListener('click',e=>{if(e.target===lb)close();});
 
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-to],[data-case],[data-doc],[data-ph],[data-back],[data-copy],[data-close]');if(!b)return;const d=b.dataset;
+  const b=e.target.closest('[data-to],[data-case],[data-doc],[data-ph],[data-back],[data-copy],[data-close],[data-video]');if(!b)return;const d=b.dataset;
   if('close' in d)close();
+  else if(d.video)watch(b);
   else if(d.doc)openDoc(d.doc,d.title,b);
   else if(d.case)nav('cases/'+d.case);
   else if('back' in d)nav('cases',pos.cases);
@@ -937,6 +1002,7 @@ document.addEventListener('keydown',e=>{if(!opened())return;const box=dv.hidden?
 /* quiet motion with a meaning: dots count the clients, the curve shows the real effect */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('mo');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.35});$$('.big,.bell').forEach(e=>io.observe(e));}
 
+alive();
 const h0=decodeURIComponent(location.hash.slice(1));show(valid(h0)&&h0?h0:'home');
 })();
 </script>
