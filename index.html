@@ -204,8 +204,11 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
 .vd-e{position:absolute;inset:0;display:grid;place-content:center;padding:20px;text-align:center;color:#fff;font-size:18px}
 .vd-e a{color:#fff;text-decoration:underline}
 .cp .nx{margin-top:12px}
-.fin{margin:34px 2px 0;font-size:20px;line-height:1.4;font-weight:600}
-.fin+.nx{margin-top:16px}
+.fin{margin:38px 2px 16px;font-size:27px;line-height:1.15}
+.nx2{display:grid;gap:12px}
+.cp .nx2 .nx{margin-top:0}
+.nx.dk{background:#111113}
+.nx.dk>i{color:#111113}
 
 /* tiles. Colour carries meaning: red for the red certificate and the wins, gold for the gold medal, black for the main fact */
 .s2{margin-top:46px}
@@ -509,7 +512,8 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
   .ph button,.ph .w{width:auto;height:100%}.ph .w{grid-column:span 2}
   .z .pan img{width:170%}
   .sheet{margin:26px 0;padding:52px 58px 58px;border-radius:36px}.sheet h2{font-size:36px}.sheet section{margin-top:32px}.sheet h3{font-size:24px}.sheet p,.sheet li{font-size:21px}
-  .fin{font-size:26px;margin-top:56px}
+  .fin{font-size:38px;margin:60px 0 24px}
+  .nx2{grid-template-columns:1fr 1fr;gap:20px}.nx2 .nx{padding:34px 36px}.nx2 .nx b{font-size:38px}.nx2 .nx em{font-size:18px}.nx2 .nx>i{width:68px;height:68px}
   .lb .p,.lb .n{bottom:auto;top:50%}.lb .p{left:20px}.lb .n{left:auto;right:20px}
 }
 @media (min-width:980px) and (max-width:1139.98px){.nav [data-to=home]{display:none}.nav button{padding:0 7px}.nav [data-n]:not([data-n="1"]){margin-left:20px}.nav [data-n]:not([data-n="1"])::before,.nav [data-n]:not([data-n="1"])::after{left:-17px;width:20px}}
@@ -533,7 +537,7 @@ button.pz{display:flex;flex-direction:column;align-items:flex-start;justify-cont
 @keyframes tick{from{transform:scale(.6)}}
 @keyframes page{from{opacity:0;transform:translateY(8px)}}
 @media (hover:hover){
-  .b.red:hover,.nx:hover{background:var(--red-d)}
+  .b.red:hover,.nx:hover{background:var(--red-d)}.nx.dk:hover{background:#2A2A2E}
   .b.soft:hover,.nav button:not(.on):hover{background:#DADAD5}
   .b.ink:hover,.cs:hover .b.ink{background:var(--red)}
   .b.glass:hover{background:rgba(255,255,255,.26)}
@@ -936,9 +940,8 @@ function openCase(id){
     <div class="card acts"><button class="b red" data-doc="${c.deck}" data-title="${esc(c.title)}">${main}${AR}</button>${extra?`<div class="ex">${extra}</div>`:''}</div>
     <dl class="card facts">${c.facts.filter(f=>f!==role).map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
   </div></div>
-  ${last&&k<MAIN?'<p class="fin">Это последний из трёх главных кейсов. Дальше навыки, которые помогли их решить.</p>':''}
-  ${last?`<button class="nx" data-to="skills"><span><small>Дальше, шаг 3 из 5</small><b>Навыки</b><em>Продукт, аналитика, команда и ИИ</em></span><i>${AR}</i></button>`:`<button class="nx" data-case="${nx.id}"><span><small>Следующий кейс${k<MAIN?`, ${CASES.indexOf(nx)+1} из ${MAIN}`:''}</small><b>${esc(nx.name)}</b><em>${esc(nx.line)}</em></span><i>${AR}</i></button>`}
-  <button class="b soft all" data-to="cases">${last&&k<MAIN?'Посмотреть другие кейсы':'Все кейсы'}</button>`;
+  ${last?`<h2 class="fin">Что посмотреть дальше?</h2><div class="nx2"><button class="nx" data-to="cases"><span><small>${k<MAIN?`Ещё ${CASES.length-MAIN} решений`:'Вернуться к списку'}</small><b>Все кейсы</b><em>Т-Банк, «Альфа-Трекер», Авито и другие</em></span><i>${AR}</i></button><button class="nx dk" data-to="skills"><span><small>Следующий раздел</small><b>Навыки</b><em>Продукт, аналитика, команда и ИИ</em></span><i>${AR}</i></button></div>`
+  :`<button class="nx" data-case="${nx.id}"><span><small>Следующий кейс${k<MAIN?`, ${CASES.indexOf(nx)+1} из ${MAIN}`:''}</small><b>${esc(nx.name)}</b><em>${esc(nx.line)}</em></span><i>${AR}</i></button><button class="b soft all" data-to="cases">Все кейсы</button>`}`;
   $('#caseList').hidden=true;$('#caseOpen').hidden=false;soon();alive();return true;
 }
 function closeCase(){hush();$('#caseOpen').hidden=true;$('#caseList').hidden=false;}
